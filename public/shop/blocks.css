@@ -7,6 +7,10 @@
 .puck-richtext img { max-width: 100%; height: auto; }
 .puck-richtext table { max-width: 100%; }
 
+.puck-richtext { overflow-wrap: break-word; }
+/* A wide table typed into a text scrolls instead of widening the page */
+.puck-richtext:has(table) { overflow-x: auto; }
+
 .puck-pre { white-space: pre-line; }
 .puck-cover { aspect-ratio: 4 / 3; object-fit: cover; }
 
@@ -38,3 +42,23 @@
 .puck-shoppable__point:hover .puck-shoppable__name, .puck-shoppable__point:focus-visible .puck-shoppable__name { opacity: 1; }
 
 .puck-products, .puck-categories, .puck-reassurance, .puck-featured, .puck-comparison { margin-bottom: 1.5rem; }
+
+/* DataTable and ProductTable */
+.puck-table td { vertical-align: top; }
+.puck-table img { max-width: 100%; height: auto; }
+.puck-table__product img { max-width: 8rem; }
+
+@media (max-width: 767.98px) {
+    /* Each row becomes a card, each cell under its column heading */
+    .puck-table, .puck-table tbody, .puck-table tr, .puck-table td { display: block; width: 100%; }
+    .puck-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .puck-table tr { border: 1px solid var(--bs-border-color, #dee2e6); border-radius: .5rem; margin-bottom: 1rem; padding: .25rem 0; }
+    .puck-table td { border: 0; }
+    .puck-table td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; font-weight: 600; }
+    .puck-table td:empty { display: none; }
+}
+
+/* A picture reduced to a part of the width takes all of it on a phone */
+@media (max-width: 575.98px) {
+    figure.figure img[style] { width: 100% !important; }
+}

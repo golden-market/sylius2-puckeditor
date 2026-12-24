@@ -1,0 +1,33 @@
+{% set columns = props.columns|default([]) %}
+{% set rows = props.rows|default([]) %}
+{% if columns is not empty and rows is not empty %}
+    <div class="puck-data-table mb-3">
+        {% if props.title|default('') is not same as('') %}<h2>{{ props.title }}</h2>{% endif %}
+        <table class="table puck-table">
+            {% if columns|filter(column => column.label|default('') is not same as(''))|length > 0 %}
+                <thead>
+                    <tr>{% for column in columns %}<th scope="col">{{ column.label|default('') }}</th>{% endfor %}</tr>
+                </thead>
+            {% endif %}
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        {% for column in columns %}
+                            {% set cell = row.cells[loop.index0]|default({}) %}
+                            {% set image = puck_url(cell.image|default) %}
+                            {% set link = puck_url(cell.link|default) %}
+                            {% set text = cell.text|default('') %}
+                            {% set linked = link and (text is not same as('') or image) %}
+                            <td data-label="{{ column.label|default('') }}">
+                                {%- if linked %}<a href="{{ link }}">{% endif -%}
+                                {%- if image %}<img src="{{ image }}" alt="{{ cell.alt|default('') }}" loading="lazy">{% endif -%}
+                                {%- if text is not same as('') %}<span class="puck-pre d-block">{{ text }}</span>{% endif -%}
+                                {%- if linked %}</a>{% endif -%}
+                            </td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}

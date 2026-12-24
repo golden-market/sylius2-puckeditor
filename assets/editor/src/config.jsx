@@ -8,9 +8,9 @@ import { textBlock } from './blocks/textBlock';
 import { translator } from './i18n';
 
 const CATEGORIES = [
-  ['content', 'Content', ['Heading', 'TextBlock', 'Image', 'Button', 'Hero', 'Faq', 'Downloads']],
+  ['content', 'Content', ['Heading', 'TextBlock', 'Image', 'Button', 'Hero', 'Faq', 'DataTable', 'Downloads']],
   ['layout', 'Layout', ['Grid', 'Spacer']],
-  ['products', 'Products', ['ProductGrid', 'FeaturedProduct', 'CategoryTiles', 'Comparison', 'ShoppableImage']],
+  ['products', 'Products', ['ProductGrid', 'FeaturedProduct', 'CategoryTiles', 'ProductTable', 'Comparison', 'ShoppableImage']],
   ['trust', 'Trust and marketing', ['Reassurance', 'Logos', 'PromoBanner']],
 ];
 

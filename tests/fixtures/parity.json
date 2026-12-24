@@ -288,6 +288,91 @@
           }
         ]
       }
+    },
+    {
+      "type": "DataTable",
+      "props": {
+        "id": "DataTable-1",
+        "title": "Livraison <&>",
+        "columns": [
+          {
+            "label": "Mode"
+          },
+          {
+            "label": "Prix"
+          },
+          {
+            "label": ""
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "text": "Colissimo\nsuivi",
+                "link": "https://example.com",
+                "image": "",
+                "alt": ""
+              },
+              {
+                "text": "6 €",
+                "link": "javascript:x",
+                "image": "",
+                "alt": ""
+              },
+              {
+                "text": "",
+                "link": "",
+                "image": "/media/a.jpg",
+                "alt": "Logo"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "text": "Retrait",
+                "link": "",
+                "image": "",
+                "alt": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "DataTable",
+      "props": {
+        "id": "DataTable-2",
+        "title": "",
+        "columns": [
+          {
+            "label": ""
+          },
+          {
+            "label": ""
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              {
+                "text": "Etape 1",
+                "link": "",
+                "image": "",
+                "alt": ""
+              },
+              {
+                "text": "Nettoyer",
+                "link": "",
+                "image": "",
+                "alt": ""
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

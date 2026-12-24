@@ -1,0 +1,44 @@
+{# Names, pictures and links come from the catalogue; a row whose product the shop does not show is left out #}
+{% set columns = props.columns|default([]) %}
+{% set rows = [] %}
+{% for row in props.rows|default([]) %}
+    {% set code = row.product|default('') %}
+    {% set product = code ? puck_products([code])|first : null %}
+    {% if product or (not code and row.label|default('') is not same as('')) %}
+        {% set rows = rows|merge([{product: product, label: row.label|default(''), cells: row.cells|default([])}]) %}
+    {% endif %}
+{% endfor %}
+{% if rows is not empty %}
+    <div class="puck-product-table mb-3">
+        {% if props.title|default('') is not same as('') %}<h2>{{ props.title }}</h2>{% endif %}
+        <table class="table puck-table">
+            <thead>
+                <tr>
+                    <th scope="col">{{ props.productLabel|default('') }}</th>
+                    {% for column in columns %}<th scope="col">{{ column.label|default('') }}</th>{% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td class="puck-table__product">
+                            {% if row.product %}
+                                <a href="{{ path('sylius_shop_product_show', {slug: row.product.slug, _locale: row.product.translation.locale}) }}">
+                                    {% if row.product.images is not empty %}
+                                        <img src="{{ row.product.images.first.path|imagine_filter('sylius_shop_product_small_thumbnail') }}" alt="" loading="lazy">
+                                    {% endif %}
+                                    <strong class="d-block">{{ row.product.name }}</strong>
+                                </a>
+                            {% else %}
+                                <strong class="d-block">{{ row.label }}</strong>
+                            {% endif %}
+                        </td>
+                        {% for column in columns %}
+                            <td data-label="{{ column.label|default('') }}"><span class="puck-pre">{{ row.cells[loop.index0].text|default('') }}</span></td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}

@@ -91,6 +91,34 @@ export const dynamicBlocks = (t, env) => ({
     categories: codesField(t, t('Categories'), env, 'category', { max: 12 }),
     columns: { type: 'select', label: t('Columns'), options: numbers(2, 3, 4) },
   }, { categories: [], columns: 3 }),
+  ProductTable: dynamic(t, env, 'ProductTable', 'Product table', {
+    title: { type: 'text', label: t('Title') },
+    productLabel: { type: 'text', label: t('Heading of the product column') },
+    columns: {
+      type: 'array',
+      label: t('Column headings'),
+      arrayFields: { label: { type: 'text', label: t('Title') } },
+      defaultItemProps: { label: '' },
+      getItemSummary: (column) => column.label || t('Column headings'),
+    },
+    rows: {
+      type: 'array',
+      label: t('Rows'),
+      arrayFields: {
+        product: codesField(t, t('Product'), env, 'product', { single: true }),
+        label: { type: 'text', label: t('Name shown when no product is chosen') },
+        cells: {
+          type: 'array',
+          label: t('Cells (one per column, in order)'),
+          arrayFields: { text: { type: 'textarea', label: t('Text') } },
+          defaultItemProps: { text: '' },
+          getItemSummary: (cell) => cell.text || t('Cell'),
+        },
+      },
+      defaultItemProps: { product: '', label: '', cells: [] },
+      getItemSummary: (row) => row.label || row.product || t('Row'),
+    },
+  }, { title: '', productLabel: '', columns: [{ label: '' }], rows: [] }),
   Comparison: dynamic(t, env, 'Comparison', 'Comparison table', {
     products: codesField(t, t('Two to four products'), env, 'product', { max: 4 }),
   }, { products: [] }),

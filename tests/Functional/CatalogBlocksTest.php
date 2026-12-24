@@ -61,6 +61,23 @@ final class CatalogBlocksTest extends AbstractAdminTestCase
         self::assertStringContainsString('left:100%;top:20%', $shoppable);
     }
 
+    public function testTheProductTableKeepsOnlyWhatTheShopShows(): void
+    {
+        $block = $this->block('ProductTable', ['productLabel' => 'Perfume', 'columns' => [['label' => 'Notes']], 'rows' => [
+            ['product' => 'PUCK_HAT', 'cells' => [['text' => 'Felt']]],
+            ['product' => 'PUCK_HIDDEN', 'label' => 'Never shown', 'cells' => [['text' => 'Secret']]],
+            ['product' => '', 'label' => 'Not sold here', 'cells' => [['text' => '<b>Wool</b>']]],
+        ]]);
+
+        self::assertStringContainsString('/products/puck-hat', $block['html']);
+        self::assertStringContainsString('data-label="Notes"', $block['html']);
+        self::assertStringContainsString('Not sold here', $block['html']);
+        self::assertStringContainsString('&lt;b&gt;Wool', $block['html']);
+        self::assertStringNotContainsString('Secret', $block['html']);
+        self::assertStringNotContainsString('Never shown', $block['html']);
+        self::assertSame(['PUCK_HIDDEN'], $block['unavailable']);
+    }
+
     public function testSearch(): void
     {
         foreach (['product' => ['hat', 'PUCK_HAT'], 'category' => ['hats', 'PUCK_HATS'], 'page' => ['catalog', 'catalog']] as $type => [$term, $code]) {

@@ -190,6 +190,73 @@ const promoBanner = (t, env) => ({
   },
 });
 
+// Rows become cards on a phone (see blocks.css): each cell repeats its column heading in data-label.
+const dataTable = (t, env) => ({
+  label: t('Table'),
+  fields: {
+    title: { type: 'text', label: t('Title') },
+    columns: list(t, t('Column headings'), { label: { type: 'text', label: t('Title') } }, { label: '' }, 'label'),
+    rows: {
+      type: 'array',
+      label: t('Rows'),
+      arrayFields: {
+        cells: {
+          type: 'array',
+          label: t('Cells (one per column, in order)'),
+          arrayFields: {
+            text: { type: 'textarea', label: t('Text') },
+            link: linkField(t, t('Link'), env),
+            image: imageField(t, t('Image'), env?.media),
+            alt: { type: 'text', label: t('Alternative text') },
+          },
+          defaultItemProps: { text: '', link: '', image: '', alt: '' },
+          getItemSummary: (cell) => cell.text || cell.alt || t('Cell'),
+        },
+      },
+      defaultItemProps: { cells: [] },
+      getItemSummary: (row) => row.cells?.find((cell) => cell.text || cell.alt)?.text || t('Row'),
+    },
+  },
+  defaultProps: { title: '', columns: [{ label: '' }, { label: '' }], rows: [] },
+  render: ({ title, columns = [], rows = [], puck }) => {
+    if (!columns.length || !rows.length) return empty(puck, t('Add column headings and rows'));
+
+    return (
+      <div className="puck-data-table mb-3">
+        {title ? <h2>{title}</h2> : null}
+        <table className="table puck-table">
+          {columns.some((column) => column.label) ? (
+            <thead>
+              <tr>{columns.map((column, index) => <th scope="col" key={index}>{column.label}</th>)}</tr>
+            </thead>
+          ) : null}
+          <tbody>
+            {rows.map((row, line) => (
+              <tr key={line}>
+                {columns.map((column, index) => {
+                  const cell = row.cells?.[index] || {};
+                  const content = (
+                    <>
+                      {url(cell.image) ? <img src={url(cell.image)} alt={cell.alt || ''} loading="lazy" /> : null}
+                      {cell.text ? <span className="puck-pre d-block">{cell.text}</span> : null}
+                    </>
+                  );
+
+                  return (
+                    <td data-label={column.label || ''} key={index}>
+                      {url(cell.link) && (cell.text || url(cell.image)) ? <a href={url(cell.link)}>{content}</a> : content}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  },
+});
+
 const downloads = (t, env) => ({
   label: t('Downloads'),
   fields: {
@@ -223,5 +290,6 @@ export const staticBlocks = (t, env) => ({
   Faq: faq(t),
   Logos: logos(t, env),
   PromoBanner: promoBanner(t, env),
+  DataTable: dataTable(t, env),
   Downloads: downloads(t, env),
 });

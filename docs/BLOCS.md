@@ -84,9 +84,16 @@ Ces blocs lisent le catalogue : prix, noms et images restent à jour. Un produit
 | **Produit à la une** | Mettre un produit en avant | produit, côté de l'image, libellé du bouton | le bouton mène à la fiche produit, sans ajout au panier |
 | **Tuiles de catégories** | Accès aux catégories | jusqu'à 12 catégories, colonnes | l'image est la première de la catégorie, s'il y en a une |
 | **Tableau comparatif** | Comparer des produits | deux à quatre produits | les lignes viennent des attributs des produits |
+| **Tableau de produits** | Présenter une gamme ligne par ligne | titre, titre de la colonne produit, titres des colonnes, lignes : produit, nom de remplacement, une cellule par colonne | image, nom et lien viennent du catalogue ; la ligne d'un produit non vendu est masquée ; en fiches empilées sur téléphone |
 | **Image à produits** | Une photo avec des points cliquables | image, texte alternatif, points : produit et position depuis la gauche et le haut (%) | le nom du produit apparaît au survol |
 
 Pour chercher un produit ou une catégorie, taper son nom ou son code. Les flèches changent l'ordre.
+
+### Tableau
+
+| Bloc | Usage | Réglages | À savoir |
+|---|---|---|---|
+| **Tableau** | Délais, tarifs, étapes | titre, titres des colonnes, lignes : une cellule par colonne (texte, lien, image) | sans aucun titre de colonne, pas d'en-tête ; en fiches empilées sur téléphone |
 
 ### Confiance et marketing
 

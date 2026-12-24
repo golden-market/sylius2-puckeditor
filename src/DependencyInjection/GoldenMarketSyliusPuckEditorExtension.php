@@ -27,7 +27,7 @@ final class GoldenMarketSyliusPuckEditorExtension extends Extension implements P
     private const BLOCKS = [
         'Heading' => 'heading', 'TextBlock' => 'text_block', 'Image' => 'image', 'Grid' => 'grid', 'Spacer' => 'spacer',
         'Hero' => 'hero', 'Button' => 'button', 'Reassurance' => 'reassurance', 'Faq' => 'faq', 'Logos' => 'logos',
-        'PromoBanner' => 'promo_banner', 'Downloads' => 'downloads',
+        'PromoBanner' => 'promo_banner', 'Downloads' => 'downloads', 'DataTable' => 'data_table', 'ProductTable' => 'product_table',
         'ProductGrid' => 'product_grid', 'FeaturedProduct' => 'featured_product', 'CategoryTiles' => 'category_tiles',
         'Comparison' => 'comparison', 'ShoppableImage' => 'shoppable_image',
     ];

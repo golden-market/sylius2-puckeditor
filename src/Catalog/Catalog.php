@@ -116,6 +116,9 @@ final class Catalog
         foreach (\is_array($props['points'] ?? null) ? $props['points'] : [] as $point) {
             $products = array_merge($products, $this->codes([\is_array($point) ? $point['product'] ?? null : null]));
         }
+        foreach (\is_array($props['rows'] ?? null) ? $props['rows'] : [] as $row) {
+            $products = array_merge($products, $this->codes([\is_array($row) ? $row['product'] ?? null : null]));
+        }
         $taxons = array_merge($this->codes($props['categories'] ?? []), $this->codes([$props['category'] ?? null]));
 
         return array_values(array_merge(

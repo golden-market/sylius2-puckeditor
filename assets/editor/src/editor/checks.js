@@ -21,6 +21,7 @@ export const check = (data, unavailable, t) => {
     if (type === 'PromoBanner' && [props.start, props.end].some((date) => date && !/^\d{4}-\d{2}-\d{2}$/.test(date))) warn('A promotion date is not written YYYY-MM-DD.');
     if (type === 'FeaturedProduct' && !props.product) warn('A featured product block is empty.');
     if (type === 'CategoryTiles' && !props.categories?.length) warn('A category tiles block is empty.');
+    if (['DataTable', 'ProductTable'].includes(type) && !props.rows?.length) warn('A table block is empty.');
     if (type === 'Comparison' && (props.products?.length || 0) < 2) warn('A comparison table needs two products.');
     if (type === 'ProductGrid' && ((props.source === 'manual' && !props.products?.length) || (props.source === 'category' && !props.category))) warn('A product block is empty.');
     if (unavailable.get(props.id)?.length) warn('Not shown in the shop (disabled, not in this channel or without variant):', unavailable.get(props.id).join(', '));
