@@ -2,7 +2,7 @@
 
 Pour la personne qui ajoute le plugin à une boutique Sylius. L'utilisation de l'éditeur est décrite dans [BLOCS.md](BLOCS.md).
 
-> Premier jet, à valider. La procédure a été établie à partir du code du plugin et de son application de test. **Elle n'a pas encore été déroulée sur une boutique réelle** : la suivre d'abord sur une copie, avec une sauvegarde de la base.
+> Premier jet, à valider. La procédure a été établie à partir du code du plugin et de son application de test. Déroulée une fois, le 24/12/2026, sur la base de développement de burdin-store (Sylius 2.3, PHP 8.5.4, MySQL 8.4). Ailleurs, la suivre d'abord sur une copie, avec une sauvegarde de la base.
 
 ## Prérequis
 
@@ -14,7 +14,7 @@ Pour la personne qui ajoute le plugin à une boutique Sylius. L'utilisation de l
 | Thème boutique | Bootstrap 5 (thème Sylius par défaut) | thème par défaut |
 | Extensions PHP | `gd` et `exif` conseillées (vignettes) | |
 
-Il faut aussi un accès SSH au dépôt privé `golden-market/sylius2-puckeditor`, depuis le poste **et** depuis le serveur qui lance `composer install`.
+Le dépôt `golden-market/sylius2-puckeditor` est public : ni clé SSH ni jeton ne sont demandés.
 
 Ni Node ni compilation : l'éditeur est livré déjà construit.
 
@@ -23,15 +23,23 @@ Ni Node ni compilation : l'éditeur est livré déjà construit.
 À la racine de la boutique :
 
 ```bash
-composer config repositories.puckeditor vcs git@github.com:golden-market/sylius2-puckeditor.git
+composer config repositories.puckeditor vcs https://github.com/golden-market/sylius2-puckeditor.git
 composer require golden-market/sylius2-puckeditor:dev-main
+```
+
+La première commande ajoute ceci à `composer.json` :
+
+```json
+"repositories": [
+    { "name": "puckeditor", "type": "vcs", "url": "https://github.com/golden-market/sylius2-puckeditor.git" }
+]
 ```
 
 Aucune version étiquetée n'existe pour l'instant : `dev-main` installe la branche principale, et `composer.lock` fige le commit installé.
 
 ## 2. Déclarer le bundle
 
-Dans `config/bundles.php` :
+Symfony Flex l'ajoute de lui-même pendant `composer require`. Vérifier que `config/bundles.php` contient la ligne suivante, et l'ajouter sinon :
 
 ```php
 GoldenMarket\SyliusPuckEditorPlugin\GoldenMarketSyliusPuckEditorPlugin::class => ['all' => true],
@@ -163,7 +171,8 @@ bin/console cache:clear
 
 | Constat | À vérifier |
 |---|---|
-| `composer require` ne trouve pas le paquet | accès SSH au dépôt privé |
+| `composer require` ne trouve pas le paquet, ou erreur 404 sur `api.github.com` | adresse du dépôt, et dépôt toujours public |
+| Composer demande un jeton GitHub | limite de requêtes anonymes de l'API GitHub atteinte : réessayer plus tard ou configurer un jeton |
 | L'éditeur reste vide | `bin/console assets:install` lancé, fichiers présents dans `public/bundles/goldenmarketsyliuspuckeditorplugin/` |
 | Une page répond 404 | page activée, canal coché, publiée dans la langue, routes boutique importées |
 | L'envoi d'image échoue | droits d'écriture sur le dossier, limites PHP, format |
@@ -174,4 +183,4 @@ bin/console cache:clear
 
 - Le contenu des blocs est saisi par des administrateurs et le texte riche est rendu en HTML : ne donner accès à l'éditeur qu'à des personnes de confiance.
 - L'aperçu des blocs produits utilise le canal de la requête d'administration : sur une boutique à plusieurs canaux, prix et produits affichés dans l'éditeur peuvent différer de ceux d'un autre canal.
-- Firefox, Safari et le thème de burdin-store n'ont pas été essayés.
+- Firefox et Safari n'ont pas été essayés.

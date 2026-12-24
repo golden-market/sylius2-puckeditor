@@ -10,7 +10,8 @@ final class AdminMenuListener
 {
     public function __invoke(MenuBuilderEvent $event): void
     {
-        $content = $event->getMenu()
+        $menu = $event->getMenu();
+        $content = $menu
             ->addChild('golden_market_puck_editor')
             ->setLabel('golden_market_puck_editor.ui.content')
             ->setLabelAttribute('icon', 'tabler:file-text');
@@ -19,5 +20,13 @@ final class AdminMenuListener
             ->setLabel('golden_market_puck_editor.ui.puck_pages');
         $content->addChild('golden_market_puck_page_tree', ['route' => 'golden_market_puck_editor_admin_puck_page_tree'])
             ->setLabel('golden_market_puck_editor.ui.page_tree');
+
+        // Sylius puts the sections of plugins at the very bottom: move this one under the catalogue.
+        $names = array_values(array_diff(array_keys($menu->getChildren()), ['golden_market_puck_editor']));
+        $catalog = array_search('catalog', $names, true);
+        if (false !== $catalog) {
+            array_splice($names, $catalog + 1, 0, ['golden_market_puck_editor']);
+            $menu->reorderChildren($names);
+        }
     }
 }

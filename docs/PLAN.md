@@ -107,7 +107,7 @@ Routes d'édition réservées aux administrateurs, jeton CSRF à l'enregistremen
    Vérifié : `MediaLibraryTest` (sorties de dossier et liens refusés, faux fichiers image et SVG refusés, jeton CSRF, connexion requise) ; dans Chromium, une image envoyée, choisie dans un bloc, enregistrée et affichée en boutique. Listage d'un dossier réel de 23 829 images : moins d'une demi-seconde par requête sur le poste de développement.
    Non fait : vignettes, suppression et renommage, écran d'administration séparé, insertion d'image depuis la bibliothèque à l'intérieur d'un bloc de texte.
 6. **Installation dans burdin-store** et import des pages (item 5e, spec à réécrire).
-   **Reporté** à la demande, après les jalons 7 à 10.
+   **Installé** dans burdin-store (branche `feature/puck-editor`, base de développement) : pages boutique vérifiées sur les canaux CE et DFE avec le catalogue réel. L'éditeur dans l'admin reste à vérifier à la main. L'import des anciennes pages reste à faire.
 7. **Brouillon et publication.** **Fait** : brouillon enregistré automatiquement, publication, historique des 20 dernières versions, refus en cas de modification simultanée.
 8. **Blocs produits.** **Fait** : ProductGrid, FeaturedProduct, CategoryTiles, Comparison, ShoppableImage, rendus par le serveur, avec recherche de produits et de catégories.
 9. **Autres blocs.** **Fait** : Hero, Button, Reassurance, Faq, Logos, PromoBanner, Downloads, et recherche de liens.
