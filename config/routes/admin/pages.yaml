@@ -1,0 +1,28 @@
+golden_market_puck_editor_admin_puck_page_tree:
+    path: /puck-pages/tree
+    methods: [GET]
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageTreeController::index
+
+golden_market_puck_editor_admin_puck_page_move:
+    path: /puck-pages/{id}/move/{direction}
+    methods: [POST]
+    requirements:
+        id: '\d+'
+        direction: up|down
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageTreeController::move
+
+golden_market_puck_editor_admin_puck_page:
+    resource: |
+        alias: golden_market_puck_editor.puck_page
+        section: admin
+        path: puck-pages
+        permission: true
+        templates: "@SyliusAdmin\\shared\\crud"
+        except: ['show']
+        redirect: update
+        grid: golden_market_puck_editor_admin_puck_page
+        form:
+            type: GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageType
+    type: sylius.resource

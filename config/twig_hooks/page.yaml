@@ -1,0 +1,10 @@
+sylius_twig_hooks:
+    hooks:
+        'sylius_admin.puck_page.create.content':
+            form:
+                template: '@GoldenMarketSyliusPuckEditorPlugin/admin/page/form.html.twig'
+                priority: 0
+        'sylius_admin.puck_page.update.content':
+            form:
+                template: '@GoldenMarketSyliusPuckEditorPlugin/admin/page/form.html.twig'
+                priority: 0

@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace GoldenMarket\SyliusPuckEditorPlugin\DependencyInjection;
 
+use GoldenMarket\SyliusPuckEditorPlugin\Entity\Page;
+use GoldenMarket\SyliusPuckEditorPlugin\Entity\PageInterface;
+use GoldenMarket\SyliusPuckEditorPlugin\Entity\PageTranslation;
+use GoldenMarket\SyliusPuckEditorPlugin\Entity\PageTranslationInterface;
+use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageTranslationType;
+use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageType;
+use GoldenMarket\SyliusPuckEditorPlugin\Repository\PageRepository;
 use Sylius\Bundle\CoreBundle\DependencyInjection\PrependDoctrineMigrationsTrait;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -24,6 +31,28 @@ final class GoldenMarketSyliusPuckEditorExtension extends Extension implements P
     public function prepend(ContainerBuilder $container): void
     {
         $this->prependDoctrineMigrations($container);
+
+        $container->prependExtensionConfig('doctrine', ['orm' => ['mappings' => ['GoldenMarketSyliusPuckEditorPlugin' => [
+            'is_bundle' => false,
+            'type' => 'attribute',
+            'dir' => \dirname(__DIR__) . '/Entity',
+            'prefix' => 'GoldenMarket\SyliusPuckEditorPlugin\Entity',
+        ]]]]);
+
+        // A shop overrides a class by setting it again in its own sylius_resource configuration.
+        $container->prependExtensionConfig('sylius_resource', ['resources' => ['golden_market_puck_editor.puck_page' => [
+            'classes' => [
+                'model' => Page::class,
+                'interface' => PageInterface::class,
+                'repository' => PageRepository::class,
+                'form' => PageType::class,
+            ],
+            'translation' => ['classes' => [
+                'model' => PageTranslation::class,
+                'interface' => PageTranslationInterface::class,
+                'form' => PageTranslationType::class,
+            ]],
+        ]]]);
     }
 
     protected function getMigrationsNamespace(): string

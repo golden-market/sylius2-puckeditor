@@ -1,1 +1,4 @@
-# Admin routes of the plugin.
+# The admin prefix is set here so the screens always sit behind the admin firewall.
+golden_market_puck_editor_admin_pages:
+    resource: "admin/pages.yaml"
+    prefix: '/%sylius_admin.path_name%'

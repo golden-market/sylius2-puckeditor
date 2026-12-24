@@ -1,0 +1,3 @@
+golden_market_puck_editor:
+    page:
+        parent_loop: "Une page ne peut pas être placée sous elle-même ou sous une de ses sous-pages."

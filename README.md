@@ -6,14 +6,28 @@ Usage interne (licence propriétaire). En préparation : voir [docs/PLAN.md](doc
 
 ## Développement
 
+Base de test : MySQL 8.4, par exemple un conteneur jetable (mot de passe vide, à réserver au poste local) :
+
+```bash
+docker run --rm -d --name puckeditor-test-mysql -p 127.0.0.1:3399:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql:8.4
+```
+
+Renseigner `DATABASE_URL` dans `tests/TestApplication/.env.local` et `.env.test.local` (non versionnés), puis :
+
 ```bash
 composer install
-# base de test : renseigner DATABASE_URL dans tests/TestApplication/.env.local (non versionné)
-vendor/bin/console lint:container
-vendor/bin/console doctrine:database:create --if-not-exists
-vendor/bin/console doctrine:migrations:migrate -n
+(cd vendor/sylius/test-application && corepack yarn install && corepack yarn build)
+vendor/bin/console assets:install
+
+# tests fonctionnels : la base de test doit exister et être migrée
+APP_ENV=test vendor/bin/console doctrine:database:create --if-not-exists
+APP_ENV=test vendor/bin/console doctrine:migrations:migrate -n
+vendor/bin/phpunit
+
 vendor/bin/phpstan analyse
 vendor/bin/ecs check
 ```
 
-L'écran de la boutique et de l'admin de l'application de test demandent aussi la compilation des assets (`composer frontend-clear`, avec `yarn`). Pas encore fait.
+## Admin
+
+Menu « Contenu » : **Pages** (`/admin/puck-pages`) et **Arbre des pages** (`/admin/puck-pages/tree`).

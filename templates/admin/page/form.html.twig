@@ -1,0 +1,34 @@
+{% set form = hookable_metadata.context.form %}
+{% form_theme form '@SyliusAdmin/shared/form_theme.html.twig' %}
+
+<div class="container-xl">
+    {{ form_start(form, {attr: {novalidate: 'novalidate', id: form.vars.id}}) }}
+        {% if form.vars.data.id %}<input type="hidden" name="_method" value="PUT">{% endif %}
+        {{ form_errors(form) }}
+
+        <div class="card mb-3">
+            <div class="card-header"><h2 class="card-title">{{ 'sylius.ui.general'|trans }}</h2></div>
+            <div class="card-body">
+                {{ form_row(form.code) }}
+                {{ form_row(form.parent) }}
+                {{ form_row(form.position) }}
+                {{ form_row(form.enabled) }}
+                {{ form_row(form.channels) }}
+            </div>
+        </div>
+
+        {% for translation in form.translations %}
+            <div class="card mb-3">
+                <div class="card-header"><h2 class="card-title">{{ translation.vars.name }}</h2></div>
+                <div class="card-body">
+                    {{ form_row(translation.name) }}
+                    {{ form_row(translation.slug) }}
+                    {{ form_row(translation.metaDescription) }}
+                    {{ form_row(translation.metaKeywords) }}
+                </div>
+            </div>
+        {% endfor %}
+
+        {% do form.translations.setRendered() %}
+    {{ form_end(form) }}
+</div>

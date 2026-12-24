@@ -1,0 +1,13 @@
+golden_market_puck_editor:
+    ui:
+        content: "Contenu"
+        puck_pages: "Pages"
+        puck_page: "Page"
+        page_tree: "Arbre des pages"
+        parent_page: "Page parente"
+        no_parent: "Aucune (racine)"
+        no_pages: "Aucune page pour le moment."
+        move_up: "Monter"
+        move_down: "Descendre"
+        new_puck_page: "Nouvelle page"
+        edit_puck_page: "Modifier la page"

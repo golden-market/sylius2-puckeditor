@@ -1,1 +1,4 @@
 # Plugin configuration, imported by the host shop.
+imports:
+    - { resource: "grids/**/*.yaml" }
+    - { resource: "twig_hooks/**/*.yaml" }

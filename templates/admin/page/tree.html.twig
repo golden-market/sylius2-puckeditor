@@ -1,0 +1,45 @@
+{% extends '@SyliusAdmin/shared/layout/base.html.twig' %}
+
+{% block title %}{{ 'golden_market_puck_editor.ui.page_tree'|trans }} | {{ parent() }}{% endblock %}
+
+{% macro branch(children, parentId) %}
+    <ul class="list-group list-group-flush {{ parentId ? 'ms-4' }}">
+        {% for page in children[parentId]|default([]) %}
+            <li class="list-group-item" data-page="{{ page.code }}">
+                <div class="d-flex align-items-center gap-2">
+                    <a href="{{ path('golden_market_puck_editor_admin_puck_page_update', {id: page.id}) }}">{{ page.name|default(page.code) }}</a>
+                    {% if not page.enabled %}<span class="badge bg-secondary text-secondary-fg">{{ 'sylius.ui.disabled'|trans }}</span>{% endif %}
+                    <span class="ms-auto d-flex gap-1">
+                        {% for direction, arrow in {up: '↑', down: '↓'} %}
+                            <form method="post" action="{{ path('golden_market_puck_editor_admin_puck_page_move', {id: page.id, direction: direction}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('golden_market_puck_page_move_' ~ page.id) }}">
+                                <button type="submit" class="btn btn-sm" aria-label="{{ ('golden_market_puck_editor.ui.move_' ~ direction)|trans }} : {{ page.name|default(page.code) }}">{{ arrow }}</button>
+                            </form>
+                        {% endfor %}
+                    </span>
+                </div>
+                {% if children[page.id] is defined %}
+                    {{ _self.branch(children, page.id) }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endmacro %}
+
+{% block body %}
+    <div class="page-body">
+        <div class="container-xl">
+            <div class="d-flex align-items-center mb-3">
+                <h1 class="page-title">{{ 'golden_market_puck_editor.ui.page_tree'|trans }}</h1>
+                <a class="btn btn-primary ms-auto" href="{{ path('golden_market_puck_editor_admin_puck_page_create') }}">{{ 'sylius.ui.create'|trans }}</a>
+            </div>
+            <div class="card">
+                {% if children is empty %}
+                    <div class="card-body">{{ 'golden_market_puck_editor.ui.no_pages'|trans }}</div>
+                {% else %}
+                    {{ _self.branch(children, 0) }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

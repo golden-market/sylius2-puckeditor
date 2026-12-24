@@ -93,6 +93,8 @@ Routes d'édition réservées aux administrateurs, jeton CSRF à l'enregistremen
 
    Non vérifié : le rendu visuel (l'éditeur ajoute des `<p>` dans les `div` et les cellules, ce qui peut changer les espacements) et la saisie dans l'éditeur à l'écran. À contrôler au jalon 4.
 3. **Entité, admin et arbre.** *Fini quand :* on crée et déplace une page à trois niveaux.
+   **Fait** : entité traduisible (code, activation, parent, position, canaux), liste et formulaire dans l'admin, arbre avec déplacement. Vérifié par `tests/Functional/AdminPageTreeTest.php` : trois niveaux créés, page montée et rattachée ailleurs, boucle de parents impossible via le formulaire, déplacement refusé sans jeton CSRF, liste inaccessible sans connexion. PHPStan et ECS sans erreur.
+   Non vérifié : l'apparence des écrans dans un navigateur, et le plugin installé dans une vraie boutique (jalon 6). La boutique n'affiche pas encore les pages (jalon 4).
 4. **Éditeur et les cinq blocs v1.** *Fini quand :* éditeur, aperçu et boutique donnent le même résultat.
 5. **Médias.** *Fini quand :* une image est envoyée puis choisie dans un bloc.
 6. **Installation dans burdin-store** et import des pages (item 5e, spec à réécrire).
