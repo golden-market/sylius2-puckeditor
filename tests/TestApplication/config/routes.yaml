@@ -1,0 +1,5 @@
+golden_market_puck_editor_admin:
+    resource: "@GoldenMarketSyliusPuckEditorPlugin/config/routes/admin.yaml"
+
+golden_market_puck_editor_shop:
+    resource: "@GoldenMarketSyliusPuckEditorPlugin/config/routes/shop.yaml"
