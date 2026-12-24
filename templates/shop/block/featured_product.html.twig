@@ -1,0 +1,17 @@
+{% set product = puck_products([props.product|default])|first %}
+{% if product %}
+    {% set url = path('sylius_shop_product_show', {slug: product.slug, _locale: product.translation.locale}) %}
+    <section class="puck-featured row g-4 align-items-center">
+        <div class="col-md-5{% if props.imageSide|default('left') == 'right' %} order-md-2{% endif %}">
+            {% if product.images is not empty %}
+                <a href="{{ url }}"><img class="img-fluid rounded" src="{{ product.images.first.path|imagine_filter('sylius_shop_product_large_thumbnail') }}" alt="{{ product.name }}" loading="lazy"></a>
+            {% endif %}
+        </div>
+        <div class="col-md-7">
+            <h2>{{ product.name }}</h2>
+            <div class="mb-3">{{ include('@GoldenMarketSyliusPuckEditorPlugin/shop/block/_product_price.html.twig', {product: product}, with_context = false) }}</div>
+            {% if product.shortDescription %}<p>{{ product.shortDescription }}</p>{% endif %}
+            <a class="btn btn-primary" href="{{ url }}">{{ props.buttonLabel|default('') ?: 'golden_market_puck_editor.ui.view_product'|trans }}</a>
+        </div>
+    </section>
+{% endif %}

@@ -13,7 +13,7 @@ Premier jet, à valider. Source des blocs : projet `emergence` (`assets/js/app/p
 
 - Sylius 2.2 et 2.3 (cuisinstore : 2.2.9 ; burdin-store : 2.3.6).
 - CSS : Bootstrap 5 en boutique, Tabler en admin (burdin-store : Bootstrap 5.3.9, Tabler 1.4.0).
-- Éditeur : `@puckeditor/core` (emergence : ^0.21.2, licence MIT).
+- Éditeur : `@puckeditor/core` 0.24.3, licence MIT (emergence : ^0.21.2).
 - Assets **précompilés** dans le plugin : une boutique n'a besoin ni de React ni d'un outil de build particulier.
 
 ## Blocs
@@ -33,6 +33,8 @@ Comptages sur toute la table, tous statuts confondus. Aucun bloc n'est marqué �
 ### Version 2 : pages de présentation, sans données propres à un projet
 
 Button, CallToAction, Card, Hero, SplitHero, Accordion, Slider, PhotoGallery, Quote, VideoEmbed, Flex, FlexGrid.
+
+Button et Hero sont faits (jalon 9) ; les autres restent à faire.
 
 Button, CallToAction et Card choisissent des liens par une API d'emergence : à remplacer par un sélecteur de pages, produits et taxons Sylius.
 
@@ -105,6 +107,27 @@ Routes d'édition réservées aux administrateurs, jeton CSRF à l'enregistremen
    Vérifié : `MediaLibraryTest` (sorties de dossier et liens refusés, faux fichiers image et SVG refusés, jeton CSRF, connexion requise) ; dans Chromium, une image envoyée, choisie dans un bloc, enregistrée et affichée en boutique. Listage d'un dossier réel de 23 829 images : moins d'une demi-seconde par requête sur le poste de développement.
    Non fait : vignettes, suppression et renommage, écran d'administration séparé, insertion d'image depuis la bibliothèque à l'intérieur d'un bloc de texte.
 6. **Installation dans burdin-store** et import des pages (item 5e, spec à réécrire).
+   **Reporté** à la demande, après les jalons 7 à 10.
+7. **Brouillon et publication.** **Fait** : brouillon enregistré automatiquement, publication, historique des 20 dernières versions, refus en cas de modification simultanée.
+8. **Blocs produits.** **Fait** : ProductGrid, FeaturedProduct, CategoryTiles, Comparison, ShoppableImage, rendus par le serveur, avec recherche de produits et de catégories.
+9. **Autres blocs.** **Fait** : Hero, Button, Reassurance, Faq, Logos, PromoBanner, Downloads, et recherche de liens.
+10. **Confort d'édition.** **Fait** : modèles de page, contrôles avant publication, familles de blocs, pastilles de couleur, glisser-déposer d'images.
+
+Vérifié (jalons 7 à 10) : tests PHPUnit, PHPStan, ECS, test de parité ; dans Chromium, modèle appliqué, produits et catégories choisis, publication, restauration, conflit, affichage en boutique de tous les blocs sauf Heading seul, Logos, Reassurance hors modèle et les images de Hero.
+
+Non vérifié à l'écran : glisser-déposer, pastilles de couleur, changement de langue, « View in shop », Firefox et Safari, thème de burdin-store.
+
+Non fait :
+
+- réglages de la page (titre, slug, SEO) dans le panneau de droite, image de partage, dates de publication ;
+- formulaire (newsletter, contact, devis) ;
+- ajout au panier depuis FeaturedProduct (le bloc renvoie vers la fiche produit) ;
+- logos de marques tirés des données du projet ;
+- barre d'actions sur une seule ligne sur un écran de 1 440 px.
+
+11. **Français, vignettes et textes alternatifs.** **Fait** : Puck passé en 0.24.3 pour son option `dictionary`, interface en français, vignettes, texte alternatif par langue.
+    Vérifié : PHPUnit (dont `MediaDetailsTest`), PHPStan, ECS, `npm test` ; dans Chromium, infobulles et libellés en français, vignette, saisie du texte alternatif puis reprise dans un bloc, et rejeu des scénarios précédents (modèle, publication, restauration, conflit, texte riche).
+    Non vérifié : reprise du texte alternatif dans Image et Logos à l'écran (seule Image à produits a été essayée), envoi d'une image par la bibliothèque après la mise à jour.
 
 ## À confirmer
 

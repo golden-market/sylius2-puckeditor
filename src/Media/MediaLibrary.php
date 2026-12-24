@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
  * can be listed or written, and only real images are uploaded.
  *
  * @phpstan-type Directory array{label: string, path: string, url: string, writable: bool}
- * @phpstan-type Image array{name: string, path: string, url: string, size: int}
+ * @phpstan-type Image array{name: string, path: string, url: string, size: int, version: int}
  */
 final class MediaLibrary
 {
@@ -87,8 +87,8 @@ final class MediaLibrary
         $page = max(1, min($pages, $page));
 
         $files = [];
-        foreach (\array_slice($found, ($page - 1) * self::PER_PAGE, self::PER_PAGE) as [$path, , $size]) {
-            $files[] = $this->image($directory, $path, $size);
+        foreach (\array_slice($found, ($page - 1) * self::PER_PAGE, self::PER_PAGE) as [$path, $time, $size]) {
+            $files[] = $this->image($directory, $path, $size, $time);
         }
 
         $list = [];
@@ -150,7 +150,30 @@ final class MediaLibrary
         $size = (int) $file->getSize();
         $file->move($target, $name);
 
-        return $this->image($directory, ltrim(substr($target . '/' . $name, \strlen($root)), '/'), $size);
+        return $this->image($directory, ltrim(substr($target . '/' . $name, \strlen($root)), '/'), $size, (int) filemtime($target . '/' . $name));
+    }
+
+    /**
+     * One image of a directory, with the same restrictions as the listing.
+     *
+     * @return array{file: string, url: string}
+     */
+    public function find(string $key, string $path): array
+    {
+        $directory = $this->directory($key);
+        $root = realpath($directory['path']);
+        $name = basename($path);
+        $folder = \dirname($path);
+        if (false === $root || str_starts_with($name, '.') || !\in_array(strtolower(pathinfo($name, \PATHINFO_EXTENSION)), self::LISTED, true)) {
+            throw new MediaException(MediaException::UNKNOWN_FILE);
+        }
+
+        $file = $this->resolve($root, '.' === $folder ? '' : $folder) . '/' . $name;
+        if (!is_file($file) || !$this->isInside($root, $file)) {
+            throw new MediaException(MediaException::UNKNOWN_FILE);
+        }
+
+        return ['file' => $file, 'url' => $this->image($directory, $path, 0, 0)['url']];
     }
 
     /** @return Directory */
@@ -209,13 +232,14 @@ final class MediaLibrary
      *
      * @return Image
      */
-    private function image(array $directory, string $path, int $size): array
+    private function image(array $directory, string $path, int $size, int $version): array
     {
         return [
             'name' => basename($path),
             'path' => $path,
             'url' => rtrim($directory['url'], '/') . '/' . implode('/', array_map('rawurlencode', explode('/', $path))),
             'size' => $size,
+            'version' => $version,
         ];
     }
 

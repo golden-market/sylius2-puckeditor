@@ -1,0 +1,10 @@
+<ul class="puck-reassurance list-unstyled row row-cols-1 row-cols-md-{{ min(4, max(1, props.items|default([])|length)) }} g-3 text-center">
+    {% for item in props.items|default([]) %}
+        <li class="col">
+            {% set image = puck_url(item.image|default) %}
+            {% if image %}<img class="puck-icon" src="{{ image }}" alt="" loading="lazy">{% endif %}
+            <strong class="d-block">{{ item.title|default('') }}</strong>
+            {% if item.text|default('') is not same as('') %}<span class="text-muted">{{ item.text }}</span>{% endif %}
+        </li>
+    {% endfor %}
+</ul>

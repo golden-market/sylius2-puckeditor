@@ -42,6 +42,33 @@ class PageTranslation extends AbstractTranslation implements PageTranslationInte
     #[ORM\Column(type: 'json', nullable: true)]
     protected ?array $content = null;
 
+    /** @var array<string, mixed>|null saved in the editor, not yet published */
+    #[ORM\Column(name: 'draft_content', type: 'json', nullable: true)]
+    protected ?array $draftContent = null;
+
+    #[ORM\Column(name: 'draft_version', type: 'integer', options: ['default' => 0])]
+    protected int $draftVersion = 0;
+
+    public function getDraftContent(): ?array
+    {
+        return $this->draftContent;
+    }
+
+    public function setDraftContent(?array $draftContent): void
+    {
+        $this->draftContent = $draftContent;
+    }
+
+    public function getDraftVersion(): int
+    {
+        return $this->draftVersion;
+    }
+
+    public function setDraftVersion(int $draftVersion): void
+    {
+        $this->draftVersion = $draftVersion;
+    }
+
     public function getId(): ?int
     {
         return $this->id;

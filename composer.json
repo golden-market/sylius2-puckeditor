@@ -13,6 +13,10 @@
         "php": "^8.2",
         "sylius/sylius": "^2.2"
     },
+    "suggest": {
+        "ext-exif": "Thumbnails of photos taken sideways are turned the right way",
+        "ext-gd": "Thumbnails in the image library; without it the original files are shown"
+    },
     "require-dev": {
         "nyholm/psr7": "^1.8",
         "phpstan/phpstan": "^1.12",

@@ -1,0 +1,12 @@
+{# Dates are inclusive, in the time zone of the server #}
+{% set today = 'now'|date('Y-m-d') %}
+{% if props.text|default('') is not same as('') and (props.start|default('') == '' or today >= props.start) and (props.end|default('') == '' or today <= props.end) %}
+    {% set link = puck_url(props.url|default) %}
+    {% set color = puck_color(props.textColor|default) %}
+    {% set background = puck_color(props.backgroundColor|default) %}
+    {% set style = (color ? 'color:' ~ color ~ ';') ~ (background ? 'background-color:' ~ background) %}
+    <div class="puck-promo text-center p-3 mb-3 rounded{{ background ? '' : ' bg-warning-subtle' }}"{% if style %} style="{{ style }}"{% endif %}>
+        <strong>{{ props.text }}</strong>
+        {% if link and props.linkLabel|default('') is not same as('') %} <a class="ms-2" href="{{ link }}">{{ props.linkLabel }}</a>{% endif %}
+    </div>
+{% endif %}

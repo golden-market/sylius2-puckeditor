@@ -1,0 +1,14 @@
+{% set src = puck_url(props.src|default) %}
+{% if src %}
+    <div class="puck-shoppable">
+        <img class="img-fluid" src="{{ src }}" alt="{{ props.alt|default('') }}" loading="lazy">
+        {% for point in props.points|default([]) %}
+            {% set product = puck_products([point.product|default])|first %}
+            {% if product %}
+                <a class="puck-shoppable__point" style="left:{{ min(100, max(0, point.x|default(50))) }}%;top:{{ min(100, max(0, point.y|default(50))) }}%" href="{{ path('sylius_shop_product_show', {slug: product.slug, _locale: product.translation.locale}) }}">
+                    <span aria-hidden="true">+</span><span class="puck-shoppable__name">{{ product.name }}</span>
+                </a>
+            {% endif %}
+        {% endfor %}
+    </div>
+{% endif %}

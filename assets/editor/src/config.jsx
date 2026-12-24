@@ -1,29 +1,44 @@
+import { dynamicBlocks } from './blocks/dynamic';
 import { grid } from './blocks/grid';
 import { heading } from './blocks/heading';
 import { image } from './blocks/image';
 import { spacer } from './blocks/spacer';
+import { staticBlocks } from './blocks/static';
 import { textBlock } from './blocks/textBlock';
 import { translator } from './i18n';
 
+const CATEGORIES = [
+  ['content', 'Content', ['Heading', 'TextBlock', 'Image', 'Button', 'Hero', 'Faq', 'Downloads']],
+  ['layout', 'Layout', ['Grid', 'Spacer']],
+  ['products', 'Products', ['ProductGrid', 'FeaturedProduct', 'CategoryTiles', 'Comparison', 'ShoppableImage']],
+  ['trust', 'Trust and marketing', ['Reassurance', 'Logos', 'PromoBanner']],
+];
+
 /**
  * @param {Record<string, object>} extraBlocks blocks added by the shop (same shape as a Puck component)
- * @param {{url: string, token: string}} [media] the image library; without it, images are typed as addresses
+ * @param {object} [env] addresses and tokens of the admin screens; without it, nothing is fetched
  */
-export const buildConfig = (locale, extraBlocks = {}, media = undefined) => {
+export const buildConfig = (locale, extraBlocks = {}, env = undefined) => {
   const t = translator(locale);
 
   return {
+    categories: {
+      ...Object.fromEntries(CATEGORIES.map(([key, title, components]) => [key, { title: t(title), components }])),
+      other: { title: t('Other') },
+    },
     root: {
       fields: {},
       // Same wrapper as templates/shop/page/content.html.twig
       render: ({ children }) => <div className="container py-3">{children}</div>,
     },
     components: {
-      Heading: heading(t),
-      TextBlock: textBlock(t),
-      Image: image(t, media),
+      Heading: heading(t, env),
+      TextBlock: textBlock(t, env),
+      Image: image(t, env),
       Grid: grid(t),
       Spacer: spacer(t),
+      ...staticBlocks(t, env),
+      ...dynamicBlocks(t, env),
       ...extraBlocks,
     },
   };

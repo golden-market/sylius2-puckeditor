@@ -1,0 +1,9 @@
+{% set link = puck_url(props.url|default) %}
+{% if link and props.label|default('') is not same as('') %}
+    {% set align = {center: ' text-center', right: ' text-end'}[props.alignment|default('left')]|default('') %}
+    {% set style = props.style|default('primary') in ['primary', 'secondary', 'outline-primary', 'link'] ? props.style|default('primary') : 'primary' %}
+    {% set size = {small: ' btn-sm', large: ' btn-lg'}[props.size|default('normal')]|default('') %}
+    <div class="puck-button mb-3{{ align }}">
+        <a class="btn btn-{{ style }}{{ size }}" href="{{ link }}"{% if props.newWindow|default(false) %} target="_blank" rel="noopener"{% endif %}>{{ props.label }}</a>
+    </div>
+{% endif %}

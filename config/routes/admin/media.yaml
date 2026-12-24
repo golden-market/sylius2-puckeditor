@@ -9,3 +9,15 @@ golden_market_puck_editor_admin_media_upload:
     methods: [POST]
     defaults:
         _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\MediaController::upload
+
+golden_market_puck_editor_admin_media_thumbnail:
+    path: /puck-media/thumbnail
+    methods: [GET]
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\MediaController::thumbnail
+
+golden_market_puck_editor_admin_media_alt:
+    path: /puck-media/alt
+    methods: [POST]
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\MediaController::alt

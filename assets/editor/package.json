@@ -4,13 +4,14 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "test": "npm run test:parity && npm run test:richtext",
+    "test": "npm run test:dictionary && npm run test:parity && npm run test:richtext",
+    "test:dictionary": "node test/dictionary.mjs",
     "test:parity": "vite-node test/parity.jsx",
     "test:richtext": "node --max-old-space-size=4096 test/roundtrip.mjs test/fixtures/legacy.json",
     "parity:update": "vite-node test/parity.jsx -- --update"
   },
   "dependencies": {
-    "@puckeditor/core": "0.21.2",
+    "@puckeditor/core": "0.24.3",
     "@tiptap/extension-image": "^3.11.1",
     "@tiptap/extension-table": "^3.11.1",
     "react": "^19.0.0",

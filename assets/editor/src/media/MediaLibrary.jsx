@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { rememberAlt } from './alt';
 
 const ERRORS = {
   unknown_directory: 'This directory is not available.',
@@ -8,6 +9,7 @@ const ERRORS = {
   too_large: 'This file is too large.',
   not_an_image: 'Only JPEG, PNG, GIF and WebP images can be sent.',
   not_writable: 'The server cannot write in this directory.',
+  unknown_file: 'This image is not available.',
 };
 
 const request = async (url, init) => {
@@ -26,6 +28,8 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
   const [listing, setListing] = useState(null);
   const [error, setError] = useState('');
   const [sending, setSending] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [saved, setSaved] = useState('');
 
   useEffect(() => dialog.current.showModal(), []);
 
@@ -40,7 +44,7 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
   useEffect(() => {
     let outdated = false;
     setError('');
-    request(`${media.url}?${new URLSearchParams(query)}`)
+    request(`${media.url}?${new URLSearchParams({ ...query, locale: media.locale })}`)
       .then((body) => !outdated && setListing(body))
       .catch((exception) => !outdated && fail(exception));
     return () => {
@@ -48,10 +52,8 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
     };
   }, [query]);
 
-  const upload = async (event) => {
-    const file = event.target.files[0];
-    event.target.value = '';
-    if (!file) return;
+  const upload = async (file) => {
+    if (!file || sending) return;
     const form = new FormData();
     form.set('directory', listing.directory);
     form.set('folder', listing.folder);
@@ -60,10 +62,36 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
     setError('');
     try {
       const body = await request(media.url, { method: 'POST', headers: { 'X-CSRF-Token': media.token }, body: form });
-      onSelect(body.file);
+      choose(body.file);
     } catch (exception) {
       fail(exception);
       setSending(false);
+    }
+  };
+
+  const thumbnail = (file) =>
+    `${media.url}/thumbnail?${new URLSearchParams({ directory: listing.directory, path: file.path, v: file.version })}`;
+
+  const choose = (file) => {
+    rememberAlt(file.url, file.alt);
+    onSelect(file);
+  };
+
+  const saveAlt = async (file, alt) => {
+    if (alt === file.alt) return;
+    const form = new FormData();
+    form.set('directory', listing.directory);
+    form.set('path', file.path);
+    form.set('locale', media.locale);
+    form.set('alt', alt);
+    setError('');
+    setSaved('');
+    try {
+      const body = await request(`${media.url}/alt`, { method: 'POST', headers: { 'X-CSRF-Token': media.token }, body: form });
+      setListing((current) => current && { ...current, files: current.files.map((other) => (other.url === file.url ? { ...other, alt: body.alt } : other)) });
+      setSaved(t('Alternative text saved.'));
+    } catch (exception) {
+      fail(exception);
     }
   };
 
@@ -76,11 +104,22 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
   return createPortal(
     <dialog
       ref={dialog}
-      className="puck-media"
+      className={`puck-media${dragging ? ' puck-media--drop' : ''}`}
       aria-label={t('Image library')}
       onClose={onClose}
       // Keys typed here must not reach the shortcuts of the editor (delete the selected block…).
       onKeyDown={(event) => event.stopPropagation()}
+      // A file dropped anywhere on the window is uploaded to the folder shown.
+      onDragOver={(event) => {
+        if (writable) event.preventDefault();
+        setDragging(Boolean(writable));
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={(event) => {
+        event.preventDefault();
+        setDragging(false);
+        if (writable) upload(event.dataTransfer.files[0]);
+      }}
     >
       <header className="puck-media__bar">
         <strong>{t('Image library')}</strong>
@@ -102,7 +141,11 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
         {writable ? (
           <label className="puck-media-button puck-media-button--primary">
             {t(sending ? 'Sending…' : 'Upload')}
-            <input type="file" className="puck-media__file" accept="image/jpeg,image/png,image/gif,image/webp" disabled={sending} onChange={upload} />
+            <input type="file" className="puck-media__file" accept="image/jpeg,image/png,image/gif,image/webp" disabled={sending} onChange={(event) => {
+              const [file] = event.target.files;
+              event.target.value = '';
+              upload(file);
+            }} />
           </label>
         ) : <span className="puck-media__muted">{listing ? t('Read only') : ''}</span>}
         <button type="button" className="puck-media-button" onClick={() => dialog.current.close()}>{t('Close')}</button>
@@ -129,10 +172,21 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
           <ul className="puck-media__grid">
             {listing.files.map((file) => (
               <li key={file.path}>
-                <button type="button" title={file.path} onClick={() => onSelect(file)}>
-                  <img src={file.url} alt="" loading="lazy" />
+                <button type="button" title={file.path} onClick={() => choose(file)}>
+                  <img src={thumbnail(file)} alt={file.alt} loading="lazy" />
                   <span>{file.name}</span>
                 </button>
+                <input
+                  key={`${file.url}:${file.alt}`}
+                  type="text"
+                  className="puck-media__alt"
+                  maxLength={255}
+                  defaultValue={file.alt}
+                  placeholder={t('Alternative text')}
+                  aria-label={`${t('Alternative text')}: ${file.name}`}
+                  onBlur={(event) => saveAlt(file, event.target.value.trim())}
+                  onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
+                />
               </li>
             ))}
           </ul>
@@ -141,6 +195,7 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
 
           <footer className="puck-media__bar">
             <span className="puck-media__muted">{t('Images found:')} {listing.total}</span>
+            <span className="puck-media__muted" role="status">{saved}</span>
             <button type="button" className="puck-media-button" disabled={listing.page <= 1} onClick={() => setQuery({ ...query, page: listing.page - 1 })}>{t('Previous')}</button>
             <span>{listing.page} / {listing.pages}</span>
             <button type="button" className="puck-media-button" disabled={listing.page >= listing.pages} onClick={() => setQuery({ ...query, page: listing.page + 1 })}>{t('Next')}</button>

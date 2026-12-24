@@ -1,0 +1,15 @@
+{% set taxons = puck_taxons(props.categories|default([])) %}
+{% if taxons is not empty %}
+    <div class="puck-categories row row-cols-2 row-cols-md-{{ min(4, max(2, props.columns|default(3))) }} g-3">
+        {% for taxon in taxons %}
+            <div class="col">
+                <a class="card h-100 text-decoration-none text-center" href="{{ path('sylius_shop_product_index', {slug: taxon.slug, _locale: taxon.translation.locale}) }}">
+                    {% if taxon.images is not empty %}
+                        <img class="card-img-top puck-cover" src="{{ taxon.images.first.path|imagine_filter('sylius_shop_product_large_thumbnail') }}" alt="" loading="lazy">
+                    {% endif %}
+                    <span class="card-body">{{ taxon.name }}</span>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

@@ -1,12 +1,13 @@
+import { colorField } from '../fields/ColorField';
 import { ALIGN_CLASSES, HEADING_LEVELS, classes, color } from '../values';
 
-export const heading = (t) => ({
+export const heading = (t, env) => ({
   label: t('Heading'),
   fields: {
     text: { type: 'text', label: t('Text'), contentEditable: true },
     level: { type: 'select', label: t('Level'), options: HEADING_LEVELS.map((value) => ({ label: value.toUpperCase(), value })) },
     alignment: alignmentField(t),
-    color: { type: 'text', label: t('Text colour'), placeholder: '#000000' },
+    color: colorField(t, t('Text colour'), env),
   },
   defaultProps: { text: t('Heading'), level: 'h2', alignment: 'left', color: '' },
   render: ({ text, level, alignment, color: textColor, puck }) => {

@@ -1,0 +1,36 @@
+{% set products = puck_products(props.products|default([]))|slice(0, 4) %}
+{% if products|length > 1 %}
+    {# Attribute name => product code => value #}
+    {% set attributes = {} %}
+    {% for product in products %}
+        {% for value in product.getAttributesByLocale(product.translation.locale, sylius.channel.defaultLocale.code, product.translation.locale) %}
+            {% set attributes = attributes|merge({(value.name): (attributes[value.name]|default({}))|merge({(product.code): value.value is iterable ? value.value|join(', ') : (value.value.timestamp is defined ? value.value|date('Y-m-d') : value.value)})}) %}
+        {% endfor %}
+    {% endfor %}
+    <div class="table-responsive">
+        <table class="table puck-comparison">
+            <thead>
+                <tr>
+                    <td></td>
+                    {% for product in products %}
+                        <th scope="col"><a href="{{ path('sylius_shop_product_show', {slug: product.slug, _locale: product.translation.locale}) }}">{{ product.name }}</a></th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">{{ 'sylius.ui.price'|trans }}</th>
+                    {% for product in products %}
+                        <td>{{ include('@GoldenMarketSyliusPuckEditorPlugin/shop/block/_product_price.html.twig', {product: product}, with_context = false) }}</td>
+                    {% endfor %}
+                </tr>
+                {% for name, values in attributes %}
+                    <tr>
+                        <th scope="row">{{ name }}</th>
+                        {% for product in products %}<td>{{ values[product.code]|default('—') }}</td>{% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}

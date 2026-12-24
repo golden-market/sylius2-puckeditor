@@ -1,0 +1,12 @@
+<ul class="puck-logos list-unstyled">
+    {% for item in props.items|default([]) %}
+        {% set src = puck_url(item.src|default) %}
+        {% if src %}
+            {% set link = puck_url(item.link|default) %}
+            <li>
+                {% if link %}<a href="{{ link }}"><img src="{{ src }}" alt="{{ item.alt|default('') }}" loading="lazy"></a>
+                {% else %}<img src="{{ src }}" alt="{{ item.alt|default('') }}" loading="lazy">{% endif %}
+            </li>
+        {% endif %}
+    {% endfor %}
+</ul>

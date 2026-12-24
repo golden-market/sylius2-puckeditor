@@ -1,0 +1,17 @@
+{% set image = puck_url(props.image|default) %}
+{% set mobile = puck_url(props.mobileImage|default) %}
+{% set link = puck_url(props.buttonUrl|default) %}
+{% set align = {center: ' text-center', right: ' text-end'}[props.alignment|default('center')]|default('') %}
+<section class="puck-hero puck-hero--{{ props.height|default('medium') in ['small', 'medium', 'large'] ? props.height|default('medium') : 'medium' }}{{ image ? ' puck-hero--image' : ' bg-light' }}{{ align }}">
+    {% if image %}
+        <picture>
+            {% if mobile %}<source media="(max-width: 767px)" srcset="{{ mobile }}">{% endif %}
+            <img src="{{ image }}" alt="" fetchpriority="high">
+        </picture>
+    {% endif %}
+    <div class="puck-hero__body">
+        {% if props.title|default('') is not same as('') %}<h2 class="display-5">{{ props.title }}</h2>{% endif %}
+        {% if props.text|default('') is not same as('') %}<p class="lead">{{ props.text }}</p>{% endif %}
+        {% if link and props.buttonLabel|default('') is not same as('') %}<a class="btn btn-primary btn-lg" href="{{ link }}">{{ props.buttonLabel }}</a>{% endif %}
+    </div>
+</section>

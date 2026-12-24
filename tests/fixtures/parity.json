@@ -137,6 +137,157 @@
         "height": 40,
         "line": true
       }
+    },
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-1",
+        "image": "/media/a.jpg",
+        "mobileImage": "/media/m.jpg",
+        "title": "Titre",
+        "text": "Texte",
+        "buttonLabel": "Voir",
+        "buttonUrl": "/pages/x",
+        "alignment": "center",
+        "height": "large"
+      }
+    },
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-2",
+        "image": "",
+        "mobileImage": "",
+        "title": "Sans image",
+        "text": "",
+        "buttonLabel": "Sans lien",
+        "buttonUrl": "",
+        "alignment": "left",
+        "height": "bogus"
+      }
+    },
+    {
+      "type": "Button",
+      "props": {
+        "id": "Button-1",
+        "label": "Aller",
+        "url": "/a",
+        "style": "outline-primary",
+        "size": "large",
+        "alignment": "right",
+        "newWindow": true
+      }
+    },
+    {
+      "type": "Button",
+      "props": {
+        "id": "Button-2",
+        "label": "Rien",
+        "url": "javascript:alert(1)",
+        "style": "primary",
+        "size": "normal",
+        "alignment": "left",
+        "newWindow": false
+      }
+    },
+    {
+      "type": "Reassurance",
+      "props": {
+        "id": "Reassurance-1",
+        "items": [
+          {
+            "title": "Livraison",
+            "text": "48 h",
+            "image": "/i.png"
+          },
+          {
+            "title": "Retours",
+            "text": "",
+            "image": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "Faq",
+      "props": {
+        "id": "Faq-1",
+        "title": "FAQ",
+        "items": [
+          {
+            "question": "Pourquoi ?",
+            "answer": "Parce que <oui>."
+          }
+        ]
+      }
+    },
+    {
+      "type": "Logos",
+      "props": {
+        "id": "Logos-1",
+        "items": [
+          {
+            "src": "/l.png",
+            "alt": "Marque",
+            "link": "https://example.com"
+          },
+          {
+            "src": "",
+            "alt": "vide",
+            "link": ""
+          },
+          {
+            "src": "/l2.png",
+            "alt": "",
+            "link": ""
+          }
+        ]
+      }
+    },
+    {
+      "type": "PromoBanner",
+      "props": {
+        "id": "PromoBanner-1",
+        "text": "Soldes",
+        "linkLabel": "Voir",
+        "url": "/s",
+        "start": "",
+        "end": "",
+        "textColor": "#000000",
+        "backgroundColor": "#ffc107"
+      }
+    },
+    {
+      "type": "PromoBanner",
+      "props": {
+        "id": "PromoBanner-2",
+        "text": "Sans couleur",
+        "linkLabel": "",
+        "url": "",
+        "start": "",
+        "end": "",
+        "textColor": "",
+        "backgroundColor": ""
+      }
+    },
+    {
+      "type": "Downloads",
+      "props": {
+        "id": "Downloads-1",
+        "title": "Fiches",
+        "items": [
+          {
+            "label": "Notice",
+            "url": "/n.pdf",
+            "description": "PDF"
+          },
+          {
+            "label": "Vide",
+            "url": "",
+            "description": ""
+          }
+        ]
+      }
     }
   ]
 }

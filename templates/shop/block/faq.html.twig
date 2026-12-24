@@ -1,0 +1,9 @@
+<div class="puck-faq mb-3">
+    {% if props.title|default('') is not same as('') %}<h2>{{ props.title }}</h2>{% endif %}
+    {% for item in props.items|default([]) %}
+        <details class="border-bottom py-2">
+            <summary class="fw-semibold">{{ item.question|default('') }}</summary>
+            <p class="puck-pre mt-2 mb-0">{{ item.answer|default('') }}</p>
+        </details>
+    {% endfor %}
+</div>

@@ -30,4 +30,14 @@ interface PageTranslationInterface extends ResourceInterface, TranslationInterfa
 
     /** @param array<string, mixed>|null $content */
     public function setContent(?array $content): void;
+
+    /** @return array<string, mixed>|null */
+    public function getDraftContent(): ?array;
+
+    /** @param array<string, mixed>|null $draftContent */
+    public function setDraftContent(?array $draftContent): void;
+
+    public function getDraftVersion(): int;
+
+    public function setDraftVersion(int $draftVersion): void;
 }

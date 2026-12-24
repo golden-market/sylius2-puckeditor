@@ -1,8 +1,9 @@
+import { colorField } from '../fields/ColorField';
 import { legacyExtensions } from '../richtext';
 import { ALIGN_CLASSES, PADDING_CLASSES, classes, color } from '../values';
 import { alignmentField } from './heading';
 
-export const textBlock = (t) => ({
+export const textBlock = (t, env) => ({
   label: t('Text'),
   fields: {
     content: { type: 'richtext', label: t('Content'), contentEditable: true, tiptap: { extensions: legacyExtensions } },
@@ -17,8 +18,8 @@ export const textBlock = (t) => ({
         { label: t('Large'), value: 'large' },
       ],
     },
-    textColor: { type: 'text', label: t('Text colour'), placeholder: '#000000' },
-    backgroundColor: { type: 'text', label: t('Background colour'), placeholder: '#ffffff' },
+    textColor: colorField(t, t('Text colour'), env),
+    backgroundColor: colorField(t, t('Background colour'), env),
     border: { type: 'radio', label: t('Border'), options: [{ label: t('No'), value: false }, { label: t('Yes'), value: true }] },
   },
   defaultProps: { content: `<p>${t('Text')}</p>`, alignment: 'left', padding: 'none', textColor: '', backgroundColor: '', border: false },

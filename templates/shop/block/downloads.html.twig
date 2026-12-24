@@ -1,0 +1,14 @@
+<div class="puck-downloads mb-3">
+    {% if props.title|default('') is not same as('') %}<h2>{{ props.title }}</h2>{% endif %}
+    <ul class="list-group">
+        {% for item in props.items|default([]) %}
+            {% set link = puck_url(item.url|default) %}
+            {% if link %}
+                <li class="list-group-item">
+                    <a href="{{ link }}" download>{{ item.label|default('') ?: link }}</a>
+                    {% if item.description|default('') is not same as('') %}<span class="d-block small text-muted">{{ item.description }}</span>{% endif %}
+                </li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>

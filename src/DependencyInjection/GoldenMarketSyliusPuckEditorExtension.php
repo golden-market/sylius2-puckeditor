@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace GoldenMarket\SyliusPuckEditorPlugin\DependencyInjection;
 
+use GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController;
 use GoldenMarket\SyliusPuckEditorPlugin\Entity\Page;
 use GoldenMarket\SyliusPuckEditorPlugin\Entity\PageInterface;
 use GoldenMarket\SyliusPuckEditorPlugin\Entity\PageTranslation;
@@ -22,18 +23,29 @@ final class GoldenMarketSyliusPuckEditorExtension extends Extension implements P
 {
     use PrependDoctrineMigrationsTrait;
 
+    /** Block type => template of templates/shop/block */
+    private const BLOCKS = [
+        'Heading' => 'heading', 'TextBlock' => 'text_block', 'Image' => 'image', 'Grid' => 'grid', 'Spacer' => 'spacer',
+        'Hero' => 'hero', 'Button' => 'button', 'Reassurance' => 'reassurance', 'Faq' => 'faq', 'Logos' => 'logos',
+        'PromoBanner' => 'promo_banner', 'Downloads' => 'downloads',
+        'ProductGrid' => 'product_grid', 'FeaturedProduct' => 'featured_product', 'CategoryTiles' => 'category_tiles',
+        'Comparison' => 'comparison', 'ShoppableImage' => 'shoppable_image',
+    ];
+
     public function load(array $configs, ContainerBuilder $container): void
     {
         $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../../config'));
         $loader->load('services.php');
 
-        /** @var array{blocks: array<string, string>, media: array{max_upload_size: int, directories: array<string, array{label: string|null, path: string, url: string, writable: bool}>}} $config */
+        /** @var array{blocks: array<string, string>, colors: list<string>, media: array{max_upload_size: int, directories: array<string, array{label: string|null, path: string, url: string, writable: bool}>}} $config */
         $config = $this->processConfiguration(new Configuration(), $configs);
         $templates = [];
-        foreach (['Heading' => 'heading', 'TextBlock' => 'text_block', 'Image' => 'image', 'Grid' => 'grid', 'Spacer' => 'spacer'] as $type => $name) {
+        foreach (self::BLOCKS as $type => $name) {
             $templates[$type] = sprintf('@GoldenMarketSyliusPuckEditorPlugin/shop/block/%s.html.twig', $name);
         }
         $container->getDefinition('golden_market_puck_editor.twig.content')->setArgument(0, array_merge($templates, $config['blocks']));
+
+        $container->getDefinition(PageEditorController::class)->replaceArgument(9, array_values($config['colors']));
 
         $directories = $config['media']['directories'] ?: ['uploads' => [
             'label' => null,

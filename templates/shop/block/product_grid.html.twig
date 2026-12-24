@@ -1,0 +1,12 @@
+{% set products = puck_products_for(props) %}
+{% if products is not empty %}
+    {% set columns = min(4, max(2, props.columns|default(4))) %}
+    <section class="puck-products">
+        {% if props.title|default('') is not same as('') %}<h2>{{ props.title }}</h2>{% endif %}
+        <div class="{{ props.display|default('grid') == 'carousel' ? 'puck-carousel puck-carousel--' ~ columns : 'row row-cols-2 row-cols-md-' ~ columns ~ ' g-3' }}">
+            {% for product in products %}
+                {{ include('@GoldenMarketSyliusPuckEditorPlugin/shop/block/_product_card.html.twig', {product: product}, with_context = false) }}
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}

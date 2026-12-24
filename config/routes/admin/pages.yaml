@@ -50,3 +50,35 @@ golden_market_puck_editor_admin_puck_page_content_preview:
         id: '\d+'
     defaults:
         _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController::preview
+
+golden_market_puck_editor_admin_puck_page_content_publish:
+    path: /puck-pages/{id}/content/{localeCode}/publish
+    methods: [POST]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController::publish
+
+golden_market_puck_editor_admin_puck_page_content_revisions:
+    path: /puck-pages/{id}/content/{localeCode}/revisions
+    methods: [GET]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController::revisions
+
+golden_market_puck_editor_admin_puck_page_content_block:
+    path: /puck-pages/{id}/content/{localeCode}/block
+    methods: [POST]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController::block
+
+golden_market_puck_editor_admin_puck_page_content_search:
+    path: /puck-pages/{id}/content/{localeCode}/search
+    methods: [GET]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController::search
