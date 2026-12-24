@@ -101,6 +101,9 @@ Routes d'édition réservées aux administrateurs, jeton CSRF à l'enregistremen
    Non vérifié : Firefox et Safari, l'affichage sur mobile, le thème de burdin-store (jalon 6).
    Blocs volontairement réduits par rapport à emergence, à compléter à la demande : Image sans légende superposée, voile, effet au survol, ratio ni cadre ; Grid sans couleur de fond ni largeur de conteneur ; Heading sans cadre ni marges ; TextBlock sans titre ; Spacer vertical seulement.
 5. **Médias.** *Fini quand :* une image est envoyée puis choisie dans un bloc.
+   **Fait** : bibliothèque d'images dans l'éditeur, dossiers du projet configurables (lecture seule ou envoi), recherche, pagination, envoi (voir README).
+   Vérifié : `MediaLibraryTest` (sorties de dossier et liens refusés, faux fichiers image et SVG refusés, jeton CSRF, connexion requise) ; dans Chromium, une image envoyée, choisie dans un bloc, enregistrée et affichée en boutique. Listage d'un dossier réel de 23 829 images : moins d'une demi-seconde par requête sur le poste de développement.
+   Non fait : vignettes, suppression et renommage, écran d'administration séparé, insertion d'image depuis la bibliothèque à l'intérieur d'un bloc de texte.
 6. **Installation dans burdin-store** et import des pages (item 5e, spec à réécrire).
 
 ## À confirmer

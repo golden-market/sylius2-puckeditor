@@ -1,0 +1,11 @@
+golden_market_puck_editor_admin_media_browse:
+    path: /puck-media
+    methods: [GET]
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\MediaController::browse
+
+golden_market_puck_editor_admin_media_upload:
+    path: /puck-media
+    methods: [POST]
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\MediaController::upload

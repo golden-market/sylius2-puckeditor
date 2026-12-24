@@ -9,3 +9,10 @@ golden_market_sylius_puck_editor:
     blocks:
         # A block added by a shop: see ContentRendererTest
         Notice: 'block/notice.html.twig'
+    media:
+        max_upload_size: 100000
+        directories:
+            # Uploads of the tests and of a local trial
+            uploads: { label: 'Uploads', path: '%kernel.project_dir%/public/media/puck-test', url: '/media/puck-test', writable: true }
+            # A folder of the project that is only browsed: see MediaLibraryTest
+            archive: { label: 'Archive', path: '%kernel.project_dir%/../../../tests/fixtures/media', url: '/media/archive' }

@@ -5,9 +5,16 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { buildConfig } from './config';
 import { translator } from './i18n';
+import './media/media.css';
+import { imageField } from './media/ImageField';
 
 // A shop adds its blocks from a script loaded after this one: GoldenMarketPuckEditor.blocks.Name = { fields, render }
 window.GoldenMarketPuckEditor = { React, blocks: {} };
+// The same image picker for a shop block: GoldenMarketPuckEditor.imageField('Label').
+// The page has the element before the scripts, so this works as soon as the shop script runs.
+const pageOptions = JSON.parse(document.getElementById('puck-editor')?.dataset.options || '{}');
+window.GoldenMarketPuckEditor.imageField = (label) =>
+  imageField(translator(pageOptions.uiLocale), label, { url: pageOptions.mediaUrl, token: pageOptions.mediaToken });
 
 // The stylesheets of the shop, listed by the page in <template id="puck-shop-styles">.
 const shopStylesheets = () => [...(document.getElementById('puck-shop-styles')?.content.querySelectorAll('link[rel="stylesheet"]') || [])]
@@ -23,7 +30,10 @@ const ShopStyles = ({ children }) => (
 
 const Editor = ({ options, initialData }) => {
   const t = translator(options.uiLocale);
-  const config = React.useMemo(() => buildConfig(options.uiLocale, window.GoldenMarketPuckEditor.blocks), [options.uiLocale]);
+  const config = React.useMemo(
+    () => buildConfig(options.uiLocale, window.GoldenMarketPuckEditor.blocks, { url: options.mediaUrl, token: options.mediaToken }),
+    [options],
+  );
   const data = useRef(initialData);
   const dirty = useRef(false);
   const [status, setStatus] = useState('');

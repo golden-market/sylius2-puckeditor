@@ -1,12 +1,13 @@
 import { ALIGN_CLASSES, IMAGE_WIDTHS, classes, url } from '../values';
 import { alignmentField } from './heading';
+import { imageField } from '../media/ImageField';
 
 const yesNo = (t) => [{ label: t('No'), value: false }, { label: t('Yes'), value: true }];
 
-export const image = (t) => ({
+export const image = (t, media) => ({
   label: t('Image'),
   fields: {
-    src: { type: 'text', label: t('Image address'), placeholder: '/media/…' },
+    src: imageField(t, t('Image'), media),
     alt: { type: 'text', label: t('Alternative text') },
     caption: { type: 'text', label: t('Caption') },
     link: { type: 'text', label: t('Link'), placeholder: 'https://…' },

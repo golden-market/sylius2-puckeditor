@@ -50,6 +50,8 @@ final class PageEditorController
                 'previewUrl' => $this->urlGenerator->generate('golden_market_puck_editor_admin_puck_page_content_preview', $parameters),
                 'backUrl' => $this->urlGenerator->generate('golden_market_puck_editor_admin_puck_page_update', ['id' => $id]),
                 'csrfToken' => $this->csrfTokenManager->getToken(self::tokenId($id))->getValue(),
+                'mediaUrl' => $this->urlGenerator->generate('golden_market_puck_editor_admin_media_browse'),
+                'mediaToken' => $this->csrfTokenManager->getToken(MediaController::TOKEN_ID)->getValue(),
             ],
         ]));
     }

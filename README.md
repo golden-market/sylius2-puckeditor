@@ -46,6 +46,37 @@ Un bloc a deux rendus qui doivent rester identiques : `assets/editor/src/blocks`
 
 Les routes boutique (`config/routes/shop.yaml`, `/pages/{slug}`) s'importent séparément, en général sous le préfixe `/{_locale}`. Une page est visible si elle est activée et publiée dans le canal courant.
 
+## Images
+
+Le champ image de l'éditeur ouvre une bibliothèque : recherche par nom (sous-dossiers compris), parcours des dossiers, 48 images par page, les plus récentes d'abord, envoi d'une image. Sans configuration, les envois vont dans `public/media/puck`.
+
+Pour montrer d'autres dossiers du projet :
+
+```yaml
+golden_market_sylius_puck_editor:
+    media:
+        max_upload_size: 5000000   # octets ; upload_max_filesize et post_max_size de PHP s'appliquent aussi
+        directories:
+            uploads:
+                label: 'Pages'
+                path: '%kernel.project_dir%/public/media/puck'
+                url: '/media/puck'
+                writable: true
+            ancien_site:
+                label: 'Ancien site'
+                path: '%kernel.project_dir%/public/media/cms'
+                url: '/media/cms'   # lecture seule par défaut
+```
+
+- Dès qu'un dossier est déclaré, seul ce qui est listé est montré (le dossier par défaut n'est plus ajouté).
+- `url` doit être servie par le serveur web : le plugin ne sert pas les fichiers lui-même.
+- Envois limités à JPEG, PNG, GIF et WebP, type vérifié d'après le contenu ; un fichier existant n'est jamais écrasé. Pas de SVG.
+- Ni suppression ni renommage.
+- Les vignettes sont les fichiers d'origine, réduits à l'affichage : un dossier de grandes images est lent à montrer.
+- Les dossiers accessibles en écriture sont à conserver d'un déploiement à l'autre.
+
+Un bloc d'un projet peut utiliser le même champ : `fields: { image: GoldenMarketPuckEditor.imageField('Image') }`.
+
 ### Ajouter un bloc dans un projet
 
 1. Le rendu Twig :

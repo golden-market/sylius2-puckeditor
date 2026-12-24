@@ -2,11 +2,13 @@
 
 declare(strict_types=1);
 
+use GoldenMarket\SyliusPuckEditorPlugin\Controller\MediaController;
 use GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController;
 use GoldenMarket\SyliusPuckEditorPlugin\Controller\PageTreeController;
 use GoldenMarket\SyliusPuckEditorPlugin\Controller\ShopPageController;
 use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageTranslationType;
 use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageType;
+use GoldenMarket\SyliusPuckEditorPlugin\Media\MediaLibrary;
 use GoldenMarket\SyliusPuckEditorPlugin\Menu\AdminMenuListener;
 use GoldenMarket\SyliusPuckEditorPlugin\Twig\ContentExtension;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -44,6 +46,17 @@ return static function (ContainerConfigurator $container): void {
             service('twig'),
             service('security.csrf.token_manager'),
             service('router'),
+        ])
+        ->tag('controller.service_arguments');
+
+    // Its directories and limit are set by the extension, from the configuration.
+    $services->set('golden_market_puck_editor.media.library', MediaLibrary::class)
+        ->args([[], 0]);
+
+    $services->set(MediaController::class)
+        ->args([
+            service('golden_market_puck_editor.media.library'),
+            service('security.csrf.token_manager'),
         ])
         ->tag('controller.service_arguments');
 
