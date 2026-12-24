@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale|slice(0, 2) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ options.title }}</title>
+    <link rel="stylesheet" href="{{ asset('bundles/goldenmarketsyliuspuckeditorplugin/editor/puck-editor.css') }}">
+</head>
+<body style="margin:0">
+    <div id="puck-editor" data-options="{{ options|json_encode }}"></div>
+    <script type="application/json" id="puck-data">{{ data|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }}</script>
+
+    {# The stylesheets of the shop, copied into the preview frame #}
+    <template id="puck-shop-styles">
+        {% hook '#stylesheets' with { _prefixes: ['sylius_shop.base'] } %}
+        <link rel="stylesheet" href="{{ asset('bundles/goldenmarketsyliuspuckeditorplugin/shop/blocks.css') }}">
+    </template>
+
+    <script src="{{ asset('bundles/goldenmarketsyliuspuckeditorplugin/editor/puck-editor.js') }}"></script>
+    {# Override this template to load the script adding the blocks of the shop #}
+    {% block blocks_script %}{% endblock %}
+</body>
+</html>

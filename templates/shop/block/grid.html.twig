@@ -1,0 +1,9 @@
+{% set columns = min(4, max(1, props.columns|default(2))) %}
+{% set columnsMobile = min(2, max(1, props.columnsMobile|default(1))) %}
+{% set gap = {none: 'g-0', small: 'g-2', normal: 'g-3', large: 'g-5'}[props.gap|default('normal')]|default('g-3') %}
+{# An empty grid renders nothing: its gutter would pull the next block up #}
+{% if props.items|default([]) is not empty %}
+<div class="row row-cols-{{ columnsMobile }} row-cols-md-{{ columns }} {{ gap }}">
+    {{ puck_blocks(props.items, 'col') }}
+</div>
+{% endif %}

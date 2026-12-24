@@ -1,0 +1,2 @@
+{% set height = min(500, max(0, props.height|default(20))) %}
+<div class="puck-spacer{% if props.line|default(false) %} border-top{% endif %}" style="height:{{ height }}px" aria-hidden="true"></div>

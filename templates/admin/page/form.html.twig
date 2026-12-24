@@ -19,7 +19,16 @@
 
         {% for translation in form.translations %}
             <div class="card mb-3">
-                <div class="card-header"><h2 class="card-title">{{ translation.vars.name }}</h2></div>
+                <div class="card-header">
+                    <h2 class="card-title">{{ translation.vars.name }}</h2>
+                    {# Only a saved translation can be edited #}
+                    {% if form.vars.data.id and form.vars.data.translations.get(translation.vars.name).id|default %}
+                        <a class="btn btn-primary ms-auto" data-test-puck-editor="{{ translation.vars.name }}"
+                           href="{{ path('golden_market_puck_editor_admin_puck_page_content_edit', {id: form.vars.data.id, localeCode: translation.vars.name}) }}">
+                            {{ 'golden_market_puck_editor.ui.edit_content'|trans }}
+                        </a>
+                    {% endif %}
+                </div>
                 <div class="card-body">
                     {{ form_row(translation.name) }}
                     {{ form_row(translation.slug) }}

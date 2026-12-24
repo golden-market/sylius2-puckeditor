@@ -1,1 +1,6 @@
-# Shop routes of the plugin, imported separately by the host shop.
+# Shop routes of the plugin, imported separately by the host shop (usually under the /{_locale} prefix).
+golden_market_puck_editor_shop_page_show:
+    path: /pages/{slug}
+    methods: [GET]
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\ShopPageController::show

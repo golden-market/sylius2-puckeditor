@@ -1,0 +1,8 @@
+/* The few rules the blocks need besides Bootstrap 5. Loaded by the shop pages and by the editor preview. */
+.puck-richtext > *:first-child,
+.puck-richtext * p:first-of-type { margin-top: 0; }
+.puck-richtext > *:last-child,
+.puck-richtext * p:last-of-type { margin-bottom: 0; }
+.puck-richtext p:empty::before { content: "\a0"; }
+.puck-richtext img { max-width: 100%; height: auto; }
+.puck-richtext table { max-width: 100%; }

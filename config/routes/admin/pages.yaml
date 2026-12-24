@@ -26,3 +26,27 @@ golden_market_puck_editor_admin_puck_page:
         form:
             type: GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageType
     type: sylius.resource
+
+golden_market_puck_editor_admin_puck_page_content_edit:
+    path: /puck-pages/{id}/content/{localeCode}
+    methods: [GET]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController::edit
+
+golden_market_puck_editor_admin_puck_page_content_save:
+    path: /puck-pages/{id}/content/{localeCode}
+    methods: [POST]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController::save
+
+golden_market_puck_editor_admin_puck_page_content_preview:
+    path: /puck-pages/{id}/content/{localeCode}/preview
+    methods: [POST]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController::preview

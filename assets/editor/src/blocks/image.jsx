@@ -1,0 +1,42 @@
+import { ALIGN_CLASSES, IMAGE_WIDTHS, classes, url } from '../values';
+import { alignmentField } from './heading';
+
+const yesNo = (t) => [{ label: t('No'), value: false }, { label: t('Yes'), value: true }];
+
+export const image = (t) => ({
+  label: t('Image'),
+  fields: {
+    src: { type: 'text', label: t('Image address'), placeholder: '/media/…' },
+    alt: { type: 'text', label: t('Alternative text') },
+    caption: { type: 'text', label: t('Caption') },
+    link: { type: 'text', label: t('Link'), placeholder: 'https://…' },
+    newWindow: { type: 'radio', label: t('Open in a new window'), options: yesNo(t) },
+    width: { type: 'select', label: t('Width'), options: IMAGE_WIDTHS.map((value) => ({ label: `${value} %`, value })) },
+    alignment: { ...alignmentField(t), options: alignmentField(t).options.filter((option) => option.value !== 'justify') },
+    rounded: { type: 'radio', label: t('Rounded corners'), options: yesNo(t) },
+  },
+  defaultProps: { src: '', alt: '', caption: '', link: '', newWindow: false, width: 100, alignment: 'left', rounded: false },
+  render: ({ src, alt, caption, link, newWindow, width, alignment, rounded, puck }) => {
+    if (!url(src)) {
+      return puck.isEditing ? <div className="border rounded p-4 text-center text-muted">{t('No image')}</div> : null;
+    }
+    const picture = (
+      <img
+        src={url(src)}
+        alt={alt || ''}
+        className={classes('img-fluid', rounded && 'rounded')}
+        style={IMAGE_WIDTHS.includes(width) && width !== 100 ? { width: `${width}%` } : undefined}
+        loading="lazy"
+      />
+    );
+
+    return (
+      <figure className={classes('figure', 'd-block', ALIGN_CLASSES[alignment])}>
+        {url(link) ? (
+          <a href={url(link)} target={newWindow ? '_blank' : undefined} rel={newWindow ? 'noopener' : undefined}>{picture}</a>
+        ) : picture}
+        {caption ? <figcaption className="figure-caption">{caption}</figcaption> : null}
+      </figure>
+    );
+  },
+});

@@ -1,0 +1,9 @@
+{% set alignment = props.alignment|default('left') %}
+{% set classes = ['puck-text', {small: 'p-2', normal: 'p-3', large: 'p-5'}[props.padding|default('none')]|default(''), {center: 'text-center', right: 'text-end'}[alignment]|default(''), props.border|default(false) ? 'border' : '']|filter(name => name)|join(' ') %}
+{% set color = puck_color(props.textColor|default) %}
+{% set background = puck_color(props.backgroundColor|default) %}
+{% set style = (color ? 'color:' ~ color ~ ';') ~ (background ? 'background-color:' ~ background ~ ';') ~ (alignment == 'justify' ? 'text-align:justify') %}
+<div class="{{ classes }}"{% if style %} style="{{ style }}"{% endif %}>
+    {# HTML written in the admin only (see docs/PLAN.md, security) #}
+    <div class="puck-richtext">{{ props.content|default('')|raw }}</div>
+</div>

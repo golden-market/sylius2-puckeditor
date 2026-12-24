@@ -1,0 +1,12 @@
+{% set src = puck_url(props.src|default) %}
+{% if src %}
+    {% set link = puck_url(props.link|default) %}
+    {% set width = props.width|default(100) %}
+    {% set align = {center: 'text-center', right: 'text-end'}[props.alignment|default('left')]|default('') %}
+    <figure class="figure d-block{% if align %} {{ align }}{% endif %}">
+        {% if link %}<a href="{{ link }}"{% if props.newWindow|default(false) %} target="_blank" rel="noopener"{% endif %}>{% endif %}
+        <img src="{{ src }}" alt="{{ props.alt|default('') }}" class="img-fluid{% if props.rounded|default(false) %} rounded{% endif %}"{% if width in [75, 50, 33, 25] %} style="width:{{ width }}%"{% endif %} loading="lazy">
+        {% if link %}</a>{% endif %}
+        {% if props.caption|default('') is not same as('') %}<figcaption class="figure-caption">{{ props.caption }}</figcaption>{% endif %}
+    </figure>
+{% endif %}

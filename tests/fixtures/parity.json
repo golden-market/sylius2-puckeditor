@@ -1,0 +1,142 @@
+{
+  "root": {
+    "props": {}
+  },
+  "zones": {},
+  "content": [
+    {
+      "type": "Heading",
+      "props": {
+        "id": "Heading-1",
+        "text": "Titre <principal> & suite",
+        "level": "h1",
+        "alignment": "center",
+        "color": "#336699"
+      }
+    },
+    {
+      "type": "Heading",
+      "props": {
+        "id": "Heading-2",
+        "text": "Justifié",
+        "level": "h3",
+        "alignment": "justify",
+        "color": "red;x:y"
+      }
+    },
+    {
+      "type": "TextBlock",
+      "props": {
+        "id": "TextBlock-1",
+        "content": "<p>Un <strong>texte</strong> avec <a href=\"https://example.com\">lien</a></p><ul><li><p>un</p></li></ul>",
+        "alignment": "right",
+        "padding": "normal",
+        "textColor": "#111111",
+        "backgroundColor": "#eeeeee",
+        "border": true
+      }
+    },
+    {
+      "type": "TextBlock",
+      "props": {
+        "id": "TextBlock-2",
+        "content": "<p>Simple</p>",
+        "alignment": "left",
+        "padding": "none",
+        "textColor": "",
+        "backgroundColor": "",
+        "border": false
+      }
+    },
+    {
+      "type": "Image",
+      "props": {
+        "id": "Image-1",
+        "src": "/media/photo.jpg",
+        "alt": "Une photo",
+        "caption": "Légende",
+        "link": "https://example.com",
+        "newWindow": true,
+        "width": 50,
+        "alignment": "center",
+        "rounded": true
+      }
+    },
+    {
+      "type": "Image",
+      "props": {
+        "id": "Image-2",
+        "src": "/media/photo.jpg",
+        "alt": "",
+        "caption": "",
+        "link": "javascript:alert(1)",
+        "newWindow": false,
+        "width": 100,
+        "alignment": "left",
+        "rounded": false
+      }
+    },
+    {
+      "type": "Image",
+      "props": {
+        "id": "Image-3",
+        "src": "",
+        "alt": "",
+        "caption": "",
+        "link": "",
+        "newWindow": false,
+        "width": 100,
+        "alignment": "left",
+        "rounded": false
+      }
+    },
+    {
+      "type": "Grid",
+      "props": {
+        "id": "Grid-1",
+        "columns": 3,
+        "columnsMobile": 1,
+        "gap": "large",
+        "items": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "Heading-3",
+              "text": "Colonne",
+              "level": "h2",
+              "alignment": "left",
+              "color": ""
+            }
+          },
+          {
+            "type": "Grid",
+            "props": {
+              "id": "Grid-2",
+              "columns": 2,
+              "columnsMobile": 2,
+              "gap": "none",
+              "items": [
+                {
+                  "type": "Spacer",
+                  "props": {
+                    "id": "Spacer-1",
+                    "height": 10,
+                    "line": false
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "Spacer",
+      "props": {
+        "id": "Spacer-2",
+        "height": 40,
+        "line": true
+      }
+    }
+  ]
+}

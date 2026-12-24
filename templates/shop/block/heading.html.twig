@@ -1,0 +1,8 @@
+{% set level = props.level|default('h2') in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] ? props.level|default('h2') : 'h2' %}
+{% set alignment = props.alignment|default('left') %}
+{% set align = {center: 'text-center', right: 'text-end'}[alignment]|default('') %}
+{% set color = puck_color(props.color|default) %}
+{% set style = (color ? 'color:' ~ color ~ ';') ~ (alignment == 'justify' ? 'text-align:justify') %}
+{% if props.text|default('') is not same as('') %}
+<{{ level }}{% if align %} class="{{ align }}"{% endif %}{% if style %} style="{{ style }}"{% endif %}>{{ props.text }}</{{ level }}>
+{% endif %}

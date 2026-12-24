@@ -3,9 +3,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { generateHTML, generateJSON } from '@tiptap/html';
 import { Window } from 'happy-dom';
-import { legacyExtensions } from './extensions.js';
+import { legacyExtensions } from '../src/richtext.js';
 
-const dist = new URL('./node_modules/@puckeditor/core/dist/', import.meta.url);
+const dist = new URL('../node_modules/@puckeditor/core/dist/', import.meta.url);
 const chunk = readdirSync(dist).find((f) => f.endsWith('.mjs') && readFileSync(new URL(f, dist), 'utf8').includes('var PuckRichText ='));
 const { PuckRichText } = await import(new URL(chunk, dist));
 

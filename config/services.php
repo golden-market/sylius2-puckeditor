@@ -2,10 +2,13 @@
 
 declare(strict_types=1);
 
+use GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController;
 use GoldenMarket\SyliusPuckEditorPlugin\Controller\PageTreeController;
+use GoldenMarket\SyliusPuckEditorPlugin\Controller\ShopPageController;
 use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageTranslationType;
 use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageType;
 use GoldenMarket\SyliusPuckEditorPlugin\Menu\AdminMenuListener;
+use GoldenMarket\SyliusPuckEditorPlugin\Twig\ContentExtension;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
@@ -33,6 +36,30 @@ return static function (ContainerConfigurator $container): void {
             service('router'),
         ])
         ->tag('controller.service_arguments');
+
+    $services->set(PageEditorController::class)
+        ->args([
+            service('golden_market_puck_editor.repository.puck_page'),
+            service('doctrine.orm.entity_manager'),
+            service('twig'),
+            service('security.csrf.token_manager'),
+            service('router'),
+        ])
+        ->tag('controller.service_arguments');
+
+    $services->set(ShopPageController::class)
+        ->args([
+            service('golden_market_puck_editor.repository.puck_page'),
+            service('sylius.context.channel'),
+            service('sylius.context.locale'),
+            service('twig'),
+        ])
+        ->tag('controller.service_arguments');
+
+    // The templates are set by the extension, from the configuration.
+    $services->set('golden_market_puck_editor.twig.content', ContentExtension::class)
+        ->args([[]])
+        ->tag('twig.extension');
 
     $services->set(AdminMenuListener::class)
         ->tag('kernel.event_listener', ['event' => 'sylius.menu.admin.main']);

@@ -1,0 +1,18 @@
+{% extends '@SyliusShop/shared/layout/base.html.twig' %}
+
+{% block title %}{{ translation.name }} | {{ sylius.channel.name }}{% endblock %}
+
+{% block metatags %}
+    {{ parent() }}
+    {% if translation.metaDescription %}<meta name="description" content="{{ translation.metaDescription }}">{% endif %}
+    {% if translation.metaKeywords %}<meta name="keywords" content="{{ translation.metaKeywords }}">{% endif %}
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('bundles/goldenmarketsyliuspuckeditorplugin/shop/blocks.css') }}">
+{% endblock %}
+
+{% block content %}
+    {{ include('@GoldenMarketSyliusPuckEditorPlugin/shop/page/content.html.twig', {content: translation.content}) }}
+{% endblock %}

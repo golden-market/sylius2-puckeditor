@@ -82,12 +82,12 @@ Routes d'édition réservées aux administrateurs, jeton CSRF à l'enregistremen
 1. **Squelette** (à partir de `sylius/plugin-skeleton`). *Fini quand :* le plugin s'installe dans son application de test.
    **Fait** : conteneur valide, plugin chargé, base de test migrée. Assets et écrans non vérifiés.
 2. **Essai du texte riche.** *Fini quand :* un bloc ancien avec tableau, images et classes est ouvert puis enregistré sans perte. Risque non vérifié : l'éditeur de texte peut supprimer ce HTML.
-   **Fait** (`tests/richtext`, sans navigateur), sur les 2 115 fragments des blocs 2, 4, 5 et 6 de l'ancienne base, tous statuts :
+   **Fait** (`assets/editor/test/roundtrip.mjs`, sans navigateur), sur les 2 115 fragments des blocs 2, 4, 5 et 6 de l'ancienne base, tous statuts :
 
    | Configuration | Fragments avec une perte d'élément | Fragments dont le texte est mis en forme autrement |
    |---|---|---|
    | Puck par défaut | 647 | 593 |
-   | Puck + `tests/richtext/extensions.js` | 66 | 9 |
+   | Puck + `assets/editor/src/richtext.js` | 66 | 9 |
 
    Aucun texte modifié. Les 9 écarts restants portent sur la police (8) et la couleur (1). Le bloc TextBlock utilisera donc le champ riche de Puck avec ces extensions (`tiptap.extensions`).
 
@@ -96,10 +96,14 @@ Routes d'édition réservées aux administrateurs, jeton CSRF à l'enregistremen
    **Fait** : entité traduisible (code, activation, parent, position, canaux), liste et formulaire dans l'admin, arbre avec déplacement. Vérifié par `tests/Functional/AdminPageTreeTest.php` : trois niveaux créés, page montée et rattachée ailleurs, boucle de parents impossible via le formulaire, déplacement refusé sans jeton CSRF, liste inaccessible sans connexion. PHPStan et ECS sans erreur.
    Non vérifié : l'apparence des écrans dans un navigateur, et le plugin installé dans une vraie boutique (jalon 6). La boutique n'affiche pas encore les pages (jalon 4).
 4. **Éditeur et les cinq blocs v1.** *Fini quand :* éditeur, aperçu et boutique donnent le même résultat.
+   **Fait** : éditeur Puck précompilé (`public/editor`), blocs Heading, TextBlock, Image, Grid et Spacer avec rendu Twig Bootstrap 5, enregistrement, aperçu, page boutique `/pages/{slug}`.
+   Vérifié : même HTML côté éditeur et Twig sur une page d'exemple (`npm test` puis `ContentRendererTest`) ; dans un navigateur (Chromium, application de test), même affichage à l'écran dans l'éditeur, l'aperçu et la boutique, deux colonnes comprises ; un contenu ancien avec `div`, classes, couleurs et tableau est conservé après saisie et enregistrement (les couleurs passent en `rgb()`, les cellules reçoivent un `<p>`, le tableau un `colgroup`).
+   Non vérifié : Firefox et Safari, l'affichage sur mobile, le thème de burdin-store (jalon 6).
+   Blocs volontairement réduits par rapport à emergence, à compléter à la demande : Image sans légende superposée, voile, effet au survol, ratio ni cadre ; Grid sans couleur de fond ni largeur de conteneur ; Heading sans cadre ni marges ; TextBlock sans titre ; Spacer vertical seulement.
 5. **Médias.** *Fini quand :* une image est envoyée puis choisie dans un bloc.
 6. **Installation dans burdin-store** et import des pages (item 5e, spec à réécrire).
 
 ## À confirmer
 
 - Droit de réutiliser le code d'emergence : confirmé. Répartition des blocs : validée.
-- Comment un projet ajoute ses propres blocs à un éditeur précompilé (à prototyper au jalon 4).
+- Ajout de blocs par un projet : prototypé au jalon 4 (voir README). À confirmer sur un premier cas réel.

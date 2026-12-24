@@ -26,6 +26,14 @@ final class GoldenMarketSyliusPuckEditorExtension extends Extension implements P
     {
         $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../../config'));
         $loader->load('services.php');
+
+        /** @var array{blocks: array<string, string>} $config */
+        $config = $this->processConfiguration(new Configuration(), $configs);
+        $templates = [];
+        foreach (['Heading' => 'heading', 'TextBlock' => 'text_block', 'Image' => 'image', 'Grid' => 'grid', 'Spacer' => 'spacer'] as $type => $name) {
+            $templates[$type] = sprintf('@GoldenMarketSyliusPuckEditorPlugin/shop/block/%s.html.twig', $name);
+        }
+        $container->getDefinition('golden_market_puck_editor.twig.content')->setArgument(0, array_merge($templates, $config['blocks']));
     }
 
     public function prepend(ContainerBuilder $container): void
