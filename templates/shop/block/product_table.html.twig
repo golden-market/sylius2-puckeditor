@@ -14,8 +14,8 @@
         <table class="table puck-table">
             <thead>
                 <tr>
-                    <th scope="col">{{ props.productLabel|default('') }}</th>
-                    {% for column in columns %}<th scope="col">{{ column.label|default('') }}</th>{% endfor %}
+                    <th scope="col">{{ props.productLabel|default('')|puck_nowrap }}</th>
+                    {% for column in columns %}<th scope="col">{{ column.label|default('')|puck_nowrap }}</th>{% endfor %}
                 </tr>
             </thead>
             <tbody>
@@ -34,7 +34,7 @@
                             {% endif %}
                         </td>
                         {% for column in columns %}
-                            <td data-label="{{ column.label|default('') }}"><span class="puck-pre">{{ row.cells[loop.index0].text|default('') }}</span></td>
+                            <td data-label="{{ column.label|default('')|puck_nowrap }}"><span class="puck-pre">{{ row.cells[loop.index0].text|default('')|puck_nowrap }}</span></td>
                         {% endfor %}
                     </tr>
                 {% endfor %}

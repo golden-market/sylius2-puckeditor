@@ -4,7 +4,7 @@ import { itemAltFromLibrary } from '../media/alt';
 import { fileField } from '../media/FileField';
 import { imageField } from '../media/ImageField';
 import { linkField } from '../fields/LinkField';
-import { ALIGN_CLASSES, classes, color, url } from '../values';
+import { ALIGN_CLASSES, classes, color, nowrap, url } from '../values';
 import { alignmentField } from './heading';
 
 const yesNo = (t) => [{ label: t('No'), value: false }, { label: t('Yes'), value: true }];
@@ -227,7 +227,7 @@ const dataTable = (t, env) => ({
         <table className="table puck-table">
           {columns.some((column) => column.label) ? (
             <thead>
-              <tr>{columns.map((column, index) => <th scope="col" key={index}>{column.label}</th>)}</tr>
+              <tr>{columns.map((column, index) => <th scope="col" key={index}>{nowrap(column.label)}</th>)}</tr>
             </thead>
           ) : null}
           <tbody>
@@ -238,12 +238,12 @@ const dataTable = (t, env) => ({
                   const content = (
                     <>
                       {url(cell.image) ? <img src={url(cell.image)} alt={cell.alt || ''} loading="lazy" /> : null}
-                      {cell.text ? <span className="puck-pre d-block">{cell.text}</span> : null}
+                      {cell.text ? <span className="puck-pre d-block">{nowrap(cell.text)}</span> : null}
                     </>
                   );
 
                   return (
-                    <td data-label={column.label || ''} key={index}>
+                    <td data-label={nowrap(column.label)} key={index}>
                       {url(cell.link) && (cell.text || url(cell.image)) ? <a href={url(cell.link)}>{content}</a> : content}
                     </td>
                   );

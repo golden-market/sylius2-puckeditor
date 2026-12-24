@@ -6,7 +6,7 @@
         <table class="table puck-table">
             {% if columns|filter(column => column.label|default('') is not same as(''))|length > 0 %}
                 <thead>
-                    <tr>{% for column in columns %}<th scope="col">{{ column.label|default('') }}</th>{% endfor %}</tr>
+                    <tr>{% for column in columns %}<th scope="col">{{ column.label|default('')|puck_nowrap }}</th>{% endfor %}</tr>
                 </thead>
             {% endif %}
             <tbody>
@@ -18,10 +18,10 @@
                             {% set link = puck_url(cell.link|default) %}
                             {% set text = cell.text|default('') %}
                             {% set linked = link and (text is not same as('') or image) %}
-                            <td data-label="{{ column.label|default('') }}">
+                            <td data-label="{{ column.label|default('')|puck_nowrap }}">
                                 {%- if linked %}<a href="{{ link }}">{% endif -%}
                                 {%- if image %}<img src="{{ image }}" alt="{{ cell.alt|default('') }}" loading="lazy">{% endif -%}
-                                {%- if text is not same as('') %}<span class="puck-pre d-block">{{ text }}</span>{% endif -%}
+                                {%- if text is not same as('') %}<span class="puck-pre d-block">{{ text|puck_nowrap }}</span>{% endif -%}
                                 {%- if linked %}</a>{% endif -%}
                             </td>
                         {% endfor %}

@@ -6,6 +6,7 @@ namespace GoldenMarket\SyliusPuckEditorPlugin\Twig;
 
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
+use Twig\TwigFilter;
 use Twig\TwigFunction;
 
 /** puck_blocks(items) renders a list of blocks, each with the template registered for its type. */
@@ -44,6 +45,19 @@ final class ContentExtension extends AbstractExtension
         }
 
         return $html;
+    }
+
+    public function getFilters(): array
+    {
+        return [new TwigFilter('puck_nowrap', self::nowrap(...))];
+    }
+
+    /** An amount stays on one line with its sign: "< 49 €" never breaks before "€". */
+    public static function nowrap(mixed $value): string
+    {
+        $value = \is_scalar($value) ? (string) $value : '';
+
+        return preg_replace('/(?<=\d) (?=[€%£$])|(?<=[<>≤≥]) (?=\d)/u', "\u{00A0}", $value) ?? $value;
     }
 
     public static function color(mixed $value): ?string

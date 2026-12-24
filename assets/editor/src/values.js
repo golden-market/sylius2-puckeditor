@@ -20,3 +20,6 @@ export const clamp = (value, min, max, fallback) => {
   const number = Number.parseInt(value, 10);
   return Number.isNaN(number) ? fallback : Math.min(max, Math.max(min, number));
 };
+
+/** An amount stays on one line with its sign: "< 49 €" never breaks before "€". Same as puck_nowrap in Twig. */
+export const nowrap = (value) => String(value ?? '').replace(/(?<=\d) (?=[€%£$])|(?<=[<>≤≥]) (?=\d)/g, '\u00a0');

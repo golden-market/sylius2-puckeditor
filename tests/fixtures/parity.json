@@ -299,7 +299,7 @@
             "label": "Mode"
           },
           {
-            "label": "Prix"
+            "label": "> 170 €"
           },
           {
             "label": ""
@@ -332,6 +332,12 @@
             "cells": [
               {
                 "text": "Retrait",
+                "link": "",
+                "image": "",
+                "alt": ""
+              },
+              {
+                "text": "< 49 € et 20 %",
                 "link": "",
                 "image": "",
                 "alt": ""
