@@ -122,6 +122,7 @@ golden_market_sylius_puck_editor:
                 type: documents     # images par défaut
 ```
 
+- `flat: true` montre d'un bloc les fichiers de tous les sous-dossiers, les plus récents d'abord, sans les dossiers. À utiliser pour `public/media/image`, où Sylius range les images produits dans des dossiers aux noms illisibles. La recherche porte sur les noms de fichiers : avec des noms tirés des produits (comme dans l’import de burdin-store), taper le nom du produit les trouve.
 - Les dossiers `images` servent aux champs image ; les dossiers `documents` au bloc Téléchargements.
 - Documents acceptés à l'envoi : PDF, Word, Excel, PowerPoint, OpenDocument, texte, CSV et ZIP, type vérifié d'après le contenu. Ils sont publics dès l'envoi : ne pas y déposer de document confidentiel.
 

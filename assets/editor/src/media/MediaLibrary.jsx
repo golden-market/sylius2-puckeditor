@@ -177,9 +177,10 @@ export const MediaLibrary = ({ t, media, onSelect, onClose, documents = false })
           <ul className="puck-media__grid">
             {listing.files.map((file) => (
               <li key={file.path}>
-                <button type="button" title={file.path} onClick={() => choose(file)}>
+                <button type="button" title={file.path} aria-label={file.alt || file.name} onClick={() => choose(file)}>
                   {documents ? <b aria-hidden="true">📄</b> : <img src={thumbnail(file)} alt={file.alt} loading="lazy" />}
-                  <span>{file.name}</span>
+                  {/* A name made of a hash says nothing: the picture does. */}
+                  {/^[0-9a-f]{20,}\./i.test(file.name) ? null : <span>{file.name}</span>}
                 </button>
                 {documents ? null : (
                   <input

@@ -41,6 +41,7 @@ final class Configuration implements ConfigurationInterface
                                     ->scalarNode('path')->isRequired()->cannotBeEmpty()->end()
                                     ->scalarNode('url')->info('Public address of that path')->isRequired()->cannotBeEmpty()->end()
                                     ->booleanNode('writable')->info('Allows uploads')->defaultFalse()->end()
+                                    ->booleanNode('flat')->info('Shows the files of every sub-folder together, without the folders')->defaultFalse()->end()
                                     ->enumNode('type')->info('Images for the image fields, documents for the Downloads block')->values(['images', 'documents'])->defaultValue('images')->end()
                                 ->end()
                             ->end()

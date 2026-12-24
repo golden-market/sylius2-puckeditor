@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
  * Nothing outside a configured directory can be listed or written, and an upload must be what
  * its directory holds.
  *
- * @phpstan-type Directory array{label: string, path: string, url: string, writable: bool, type: string}
+ * @phpstan-type Directory array{label: string, path: string, url: string, writable: bool, type: string, flat: bool}
  * @phpstan-type Image array{name: string, path: string, url: string, size: int, version: int}
  */
 final class MediaLibrary
@@ -81,6 +81,8 @@ final class MediaLibrary
         $directory = $offered[$key] ?? throw new MediaException(MediaException::UNKNOWN_DIRECTORY);
         $folder = trim($folder, '/');
         $search = trim($search);
+        // Typed words also match a file named like a slug: "Le Mâle" finds "le-male-12.jpg".
+        $slug = '' === $search ? '' : self::slug($search);
 
         $folders = [];
         $found = [];
@@ -91,7 +93,9 @@ final class MediaLibrary
         if (false !== $root) {
             $current = $this->resolve($root, $folder);
             $scanned = 0;
-            foreach ($this->entries($current, '' !== $search) as $entry) {
+            // A search, like a flat directory, looks into every sub-folder.
+            $recursive = $directory['flat'] || '' !== $search;
+            foreach ($this->entries($current, $recursive) as $entry) {
                 if (++$scanned > self::MAX_SCANNED) {
                     $truncated = true;
 
@@ -103,13 +107,13 @@ final class MediaLibrary
                     continue;
                 }
                 if ($entry->isDir()) {
-                    if ('' === $search) {
+                    if (!$recursive) {
                         $folders[] = $name;
                     }
 
                     continue;
                 }
-                if (!\in_array(strtolower($entry->getExtension()), self::LISTED[$type], true) || ('' !== $search && false === mb_stripos($name, $search))) {
+                if (!\in_array(strtolower($entry->getExtension()), self::LISTED[$type], true) || ('' !== $search && false === mb_stripos($name, $search) && ('file' === $slug || !str_contains(strtolower($name), $slug)))) {
                     continue;
                 }
 

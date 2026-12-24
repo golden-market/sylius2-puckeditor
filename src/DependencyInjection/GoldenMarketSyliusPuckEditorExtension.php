@@ -37,7 +37,7 @@ final class GoldenMarketSyliusPuckEditorExtension extends Extension implements P
         $loader = new PhpFileLoader($container, new FileLocator(__DIR__ . '/../../config'));
         $loader->load('services.php');
 
-        /** @var array{blocks: array<string, string>, colors: list<string>, media: array{max_upload_size: int, directories: array<string, array{label: string|null, path: string, url: string, writable: bool, type: string}>}} $config */
+        /** @var array{blocks: array<string, string>, colors: list<string>, media: array{max_upload_size: int, directories: array<string, array{label: string|null, path: string, url: string, writable: bool, type: string, flat: bool}>}} $config */
         $config = $this->processConfiguration(new Configuration(), $configs);
         $templates = [];
         foreach (self::BLOCKS as $type => $name) {
@@ -53,6 +53,7 @@ final class GoldenMarketSyliusPuckEditorExtension extends Extension implements P
             'url' => '/media/puck',
             'writable' => true,
             'type' => 'images',
+            'flat' => false,
         ]];
         foreach ($directories as $name => $directory) {
             $directories[$name]['label'] = $directory['label'] ?? (string) $name;

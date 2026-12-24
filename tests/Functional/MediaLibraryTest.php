@@ -45,8 +45,16 @@ final class MediaLibraryTest extends AbstractAdminTestCase
         self::assertEqualsCanonicalizing(['red shoe.png', 'blue-shoe.png'], array_column($found['files'], 'name'));
         self::assertContains('/media/archive/products/red%20shoe.png', array_column($found['files'], 'url'));
 
+        self::assertSame(['blue-shoe.png'], array_column($this->browse(['directory' => 'archive', 'q' => 'Blüe Shoe'])['files'], 'name'), 'Words find a file named like a slug.');
         self::assertSame(2, $this->browse(['directory' => 'archive', 'folder' => 'products'])['total']);
         self::assertSame(0, $this->browse(['directory' => 'archive', 'q' => 'secret'])['total']);
+    }
+
+    public function testAFlatDirectoryShowsEveryImageWithoutItsFolders(): void
+    {
+        $listing = $this->browse(['directory' => 'catalogue']);
+        self::assertSame([], $listing['folders']);
+        self::assertEqualsCanonicalizing(['logo.png', 'red shoe.png', 'blue-shoe.png'], array_column($listing['files'], 'name'));
     }
 
     public function testNothingOutsideTheDirectoriesIsReached(): void
