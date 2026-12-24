@@ -82,6 +82,16 @@ Routes d'édition réservées aux administrateurs, jeton CSRF à l'enregistremen
 1. **Squelette** (à partir de `sylius/plugin-skeleton`). *Fini quand :* le plugin s'installe dans son application de test.
    **Fait** : conteneur valide, plugin chargé, base de test migrée. Assets et écrans non vérifiés.
 2. **Essai du texte riche.** *Fini quand :* un bloc ancien avec tableau, images et classes est ouvert puis enregistré sans perte. Risque non vérifié : l'éditeur de texte peut supprimer ce HTML.
+   **Fait** (`tests/richtext`, sans navigateur), sur les 2 115 fragments des blocs 2, 4, 5 et 6 de l'ancienne base, tous statuts :
+
+   | Configuration | Fragments avec une perte d'élément | Fragments dont le texte est mis en forme autrement |
+   |---|---|---|
+   | Puck par défaut | 647 | 593 |
+   | Puck + `tests/richtext/extensions.js` | 66 | 9 |
+
+   Aucun texte modifié. Les 9 écarts restants portent sur la police (8) et la couleur (1). Le bloc TextBlock utilisera donc le champ riche de Puck avec ces extensions (`tiptap.extensions`).
+
+   Non vérifié : le rendu visuel (l'éditeur ajoute des `<p>` dans les `div` et les cellules, ce qui peut changer les espacements) et la saisie dans l'éditeur à l'écran. À contrôler au jalon 4.
 3. **Entité, admin et arbre.** *Fini quand :* on crée et déplace une page à trois niveaux.
 4. **Éditeur et les cinq blocs v1.** *Fini quand :* éditeur, aperçu et boutique donnent le même résultat.
 5. **Médias.** *Fini quand :* une image est envoyée puis choisie dans un bloc.

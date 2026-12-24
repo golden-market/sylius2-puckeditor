@@ -1,0 +1,6 @@
+[
+  "<p style=\"text-align: center;\"><span style=\"color: #c00000; font-size: 18px;\">Texte coloré</span></p>",
+  "<div class=\"columns\"><div class=\"col is-6\"><img src=\"/media/image/1.jpg\" alt=\"a\" width=\"200\" />Gauche</div><div class=\"col is-6\">Droite</div></div>",
+  "<table class=\"tab\" border=\"1\"><tbody><tr><td colspan=\"2\" style=\"width: 50%;\"><strong>Titre</strong></td></tr><tr><td>a</td><td>b</td></tr></tbody></table>",
+  "<ul><li>un</li><li><a href=\"/page\" target=\"_blank\">deux</a></li></ul><h4>Sous-titre</h4>"
+]
