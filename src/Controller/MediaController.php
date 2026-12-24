@@ -39,6 +39,7 @@ final class MediaController
                 $request->query->getString('folder'),
                 $request->query->getString('q'),
                 $request->query->getInt('page', 1),
+                MediaLibrary::DOCUMENTS === $request->query->getString('type') ? MediaLibrary::DOCUMENTS : MediaLibrary::IMAGES,
             );
             $alts = $this->altTexts->find(array_column($listing['files'], 'url'), $request->query->getString('locale'));
             foreach ($listing['files'] as $index => $file) {

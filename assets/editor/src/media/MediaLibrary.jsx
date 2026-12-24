@@ -10,6 +10,7 @@ const ERRORS = {
   not_an_image: 'Only JPEG, PNG, GIF and WebP images can be sent.',
   not_writable: 'The server cannot write in this directory.',
   unknown_file: 'This image is not available.',
+  not_a_document: 'Only PDF, office, text, CSV and ZIP files can be sent.',
 };
 
 const request = async (url, init) => {
@@ -20,8 +21,12 @@ const request = async (url, init) => {
   return body;
 };
 
+const IMAGE_TYPES = 'image/jpeg,image/png,image/gif,image/webp';
+const DOCUMENT_TYPES = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.csv,.zip';
+
 /** The dialog browsing the directories of the shop: search, pages, folders, upload. */
-export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
+export const MediaLibrary = ({ t, media, onSelect, onClose, documents = false }) => {
+  const title = t(documents ? 'Document library' : 'Image library');
   const dialog = useRef(null);
   const [query, setQuery] = useState({ directory: '', folder: '', q: '', page: 1 });
   const [search, setSearch] = useState('');
@@ -44,7 +49,7 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
   useEffect(() => {
     let outdated = false;
     setError('');
-    request(`${media.url}?${new URLSearchParams({ ...query, locale: media.locale })}`)
+    request(`${media.url}?${new URLSearchParams({ ...query, locale: media.locale, type: documents ? 'documents' : 'images' })}`)
       .then((body) => !outdated && setListing(body))
       .catch((exception) => !outdated && fail(exception));
     return () => {
@@ -105,7 +110,7 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
     <dialog
       ref={dialog}
       className={`puck-media${dragging ? ' puck-media--drop' : ''}`}
-      aria-label={t('Image library')}
+      aria-label={title}
       onClose={onClose}
       // Keys typed here must not reach the shortcuts of the editor (delete the selected block…).
       onKeyDown={(event) => event.stopPropagation()}
@@ -122,7 +127,7 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
       }}
     >
       <header className="puck-media__bar">
-        <strong>{t('Image library')}</strong>
+        <strong>{title}</strong>
         {listing ? (
           <label>
             {t('Directory')}
@@ -140,8 +145,8 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
         <input type="search" aria-label={t('Search')} placeholder={t('Search by file name')} value={search} onChange={(event) => setSearch(event.target.value)} />
         {writable ? (
           <label className="puck-media-button puck-media-button--primary">
-            {t(sending ? 'Sending…' : 'Upload')}
-            <input type="file" className="puck-media__file" accept="image/jpeg,image/png,image/gif,image/webp" disabled={sending} onChange={(event) => {
+            {t(sending ? 'Sending…' : documents ? 'Upload a file' : 'Upload')}
+            <input type="file" className="puck-media__file" accept={documents ? DOCUMENT_TYPES : IMAGE_TYPES} disabled={sending} onChange={(event) => {
               const [file] = event.target.files;
               event.target.value = '';
               upload(file);
@@ -173,28 +178,30 @@ export const MediaLibrary = ({ t, media, onSelect, onClose }) => {
             {listing.files.map((file) => (
               <li key={file.path}>
                 <button type="button" title={file.path} onClick={() => choose(file)}>
-                  <img src={thumbnail(file)} alt={file.alt} loading="lazy" />
+                  {documents ? <b aria-hidden="true">📄</b> : <img src={thumbnail(file)} alt={file.alt} loading="lazy" />}
                   <span>{file.name}</span>
                 </button>
-                <input
-                  key={`${file.url}:${file.alt}`}
-                  type="text"
-                  className="puck-media__alt"
-                  maxLength={255}
-                  defaultValue={file.alt}
-                  placeholder={t('Alternative text')}
-                  aria-label={`${t('Alternative text')}: ${file.name}`}
-                  onBlur={(event) => saveAlt(file, event.target.value.trim())}
-                  onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
-                />
+                {documents ? null : (
+                  <input
+                    key={`${file.url}:${file.alt}`}
+                    type="text"
+                    className="puck-media__alt"
+                    maxLength={255}
+                    defaultValue={file.alt}
+                    placeholder={t('Alternative text')}
+                    aria-label={`${t('Alternative text')}: ${file.name}`}
+                    onBlur={(event) => saveAlt(file, event.target.value.trim())}
+                    onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
+                  />
+                )}
               </li>
             ))}
           </ul>
-          {listing.total === 0 ? <p>{t('No image found.')}</p> : null}
+          {listing.total === 0 ? <p>{t(documents ? 'No document found.' : 'No image found.')}</p> : null}
           {listing.truncated ? <p className="puck-media__muted">{t('The search stopped early: refine it.')}</p> : null}
 
           <footer className="puck-media__bar">
-            <span className="puck-media__muted">{t('Images found:')} {listing.total}</span>
+            <span className="puck-media__muted">{t(documents ? 'Documents found:' : 'Images found:')} {listing.total}</span>
             <span className="puck-media__muted" role="status">{saved}</span>
             <button type="button" className="puck-media-button" disabled={listing.page <= 1} onClick={() => setQuery({ ...query, page: listing.page - 1 })}>{t('Previous')}</button>
             <span>{listing.page} / {listing.pages}</span>

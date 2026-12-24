@@ -114,11 +114,20 @@ golden_market_sylius_puck_editor:
                 label: 'Ancien site'
                 path: '%kernel.project_dir%/public/media/cms'
                 url: '/media/cms'   # lecture seule par défaut
+            documents:
+                label: 'Documents'
+                path: '%kernel.project_dir%/public/media/doc'
+                url: '/media/doc'
+                writable: true
+                type: documents     # images par défaut
 ```
+
+- Les dossiers `images` servent aux champs image ; les dossiers `documents` au bloc Téléchargements.
+- Documents acceptés à l'envoi : PDF, Word, Excel, PowerPoint, OpenDocument, texte, CSV et ZIP, type vérifié d'après le contenu. Ils sont publics dès l'envoi : ne pas y déposer de document confidentiel.
 
 - Dès qu'un dossier est déclaré, seuls les dossiers listés sont montrés.
 - `url` doit être servie par le serveur web : le plugin ne sert pas les fichiers d'origine lui-même.
-- Envois limités à JPEG, PNG, GIF et WebP, type vérifié d'après le contenu ; un fichier existant n'est jamais écrasé. Pas de SVG.
+- Envois d'images limités à JPEG, PNG, GIF et WebP, type vérifié d'après le contenu ; un fichier existant n'est jamais écrasé. Pas de SVG.
 - Vignettes de 320 px au plus, gardées dans le cache de l'application. Sans `gd`, ou au-delà de 24 millions de pixels, le fichier d'origine est montré.
 
 ### Couleurs du thème

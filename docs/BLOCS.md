@@ -65,7 +65,7 @@ Les libellés ci-dessous sont ceux de l'interface en français. L'éditeur suit 
 | **Bouton** | Un appel à l'action | libellé, lien, style, taille, alignement, nouvelle fenêtre | n'apparaît que s'il a un libellé **et** un lien |
 | **Bannière** | Grande zone d'accroche en haut de page | image, image sur mobile, titre, texte, bouton, alignement, hauteur | l'image est décorative : mettre le message dans le titre et le texte, pas dans l'image |
 | **Questions et réponses** | Questions repliables | titre, liste de questions et réponses | fermées en boutique, ouvertes dans l'éditeur |
-| **Téléchargements** | Liste de fichiers | titre, fichiers : nom, adresse, description | l'adresse du fichier se saisit à la main ; le fichier doit déjà être en ligne |
+| **Téléchargements** | Liste de fichiers | titre, fichiers : nom, adresse, description | « Choisir un fichier » ouvre la bibliothèque de documents, ou saisir une adresse. Un fichier envoyé est accessible à toute personne qui connaît son adresse |
 
 ### Mise en page
 

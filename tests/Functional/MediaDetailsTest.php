@@ -7,6 +7,7 @@ namespace Tests\GoldenMarket\SyliusPuckEditorPlugin\Functional;
 use GoldenMarket\SyliusPuckEditorPlugin\Media\Thumbnailer;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /** Thumbnails and alternative texts, on the "uploads" directory of the test configuration. */
 final class MediaDetailsTest extends AbstractAdminTestCase
@@ -20,7 +21,7 @@ final class MediaDetailsTest extends AbstractAdminTestCase
         parent::setUp();
 
         $this->uploads = self::$kernel?->getProjectDir() . '/public/media/puck-test';
-        (new Filesystem())->remove($this->uploads);
+        (new Filesystem())->remove([$this->uploads, $this->documents()]);
         (new Filesystem())->mkdir($this->uploads);
         $image = imagecreatetruecolor(1200, 600);
         imagepng($image, $this->uploads . '/wide.png');
@@ -32,7 +33,7 @@ final class MediaDetailsTest extends AbstractAdminTestCase
 
     protected function tearDown(): void
     {
-        (new Filesystem())->remove($this->uploads);
+        (new Filesystem())->remove([$this->uploads, $this->documents()]);
         parent::tearDown();
     }
 
@@ -76,6 +77,51 @@ final class MediaDetailsTest extends AbstractAdminTestCase
     {
         $this->client->request('POST', '/admin/puck-media/alt', ['directory' => 'uploads', 'path' => 'wide.png', 'locale' => 'en_US', 'alt' => 'x']);
         self::assertResponseStatusCodeSame(403);
+    }
+
+    public function testADocumentIsUploadedAndListedApartFromImages(): void
+    {
+        $response = $this->upload('documents', 'Fiche Produit.pdf', "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n");
+        self::assertResponseIsSuccessful();
+        self::assertSame('/media/puck-doc-test/fiche-produit.pdf', $response['file']['url']);
+
+        $this->client->request('GET', '/admin/puck-media', ['type' => 'documents']);
+        $listing = json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
+        self::assertSame(['documents'], array_column($listing['directories'], 'key'));
+        self::assertSame(['fiche-produit.pdf'], array_column($listing['files'], 'name'));
+
+        $this->client->request('GET', '/admin/puck-media');
+        $images = json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
+        self::assertNotContains('documents', array_column($images['directories'], 'key'));
+
+        $this->client->request('GET', '/admin/puck-media/thumbnail', ['directory' => 'documents', 'path' => 'fiche-produit.pdf']);
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testEachDirectoryOnlyTakesItsOwnKind(): void
+    {
+        foreach (['page.pdf' => '<!DOCTYPE html><html><script>alert(1)</script></html>', 'script.php' => '<?php phpinfo();', 'image.pdf' => (string) file_get_contents($this->uploads . '/wide.png')] as $name => $content) {
+            $this->upload('documents', $name, $content);
+            self::assertResponseStatusCodeSame(400, $name);
+        }
+
+        $this->upload('uploads', 'photo.png', "%PDF-1.4\n%%EOF\n");
+        self::assertResponseStatusCodeSame(400);
+    }
+
+    private function documents(): string
+    {
+        return self::$kernel?->getProjectDir() . '/public/media/puck-doc-test';
+    }
+
+    /** @return array<string, mixed> */
+    private function upload(string $directory, string $name, string $content): array
+    {
+        $file = (string) tempnam(sys_get_temp_dir(), 'puck');
+        file_put_contents($file, $content);
+        $this->client->request('POST', '/admin/puck-media', ['directory' => $directory], ['file' => new UploadedFile($file, $name, null, null, true)], ['HTTP_X_CSRF_TOKEN' => $this->token]);
+
+        return json_decode((string) $this->client->getResponse()->getContent(), true, 512, \JSON_THROW_ON_ERROR);
     }
 
     private function save(string $alt, string $locale): void

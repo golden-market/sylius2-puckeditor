@@ -129,6 +129,9 @@ Non fait :
     Vérifié : PHPUnit (dont `MediaDetailsTest`), PHPStan, ECS, `npm test` ; dans Chromium, infobulles et libellés en français, vignette, saisie du texte alternatif puis reprise dans un bloc, et rejeu des scénarios précédents (modèle, publication, restauration, conflit, texte riche).
     Non vérifié : reprise du texte alternatif dans Image et Logos à l'écran (seule Image à produits a été essayée), envoi d'une image par la bibliothèque après la mise à jour.
 
+12. **Bibliothèque de documents.** **Fait** : dossiers `type: documents`, choix d'un fichier dans le bloc Téléchargements.
+    Vérifié : PHPUnit, PHPStan, ECS, `npm test` ; dans Chromium, choix d'un PDF. Non vérifié à l'écran : envoi d'un document.
+
 ## À confirmer
 
 - Droit de réutiliser le code d'emergence : confirmé. Répartition des blocs : validée.

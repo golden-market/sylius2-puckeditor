@@ -7,10 +7,11 @@ namespace GoldenMarket\SyliusPuckEditorPlugin\Media;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
- * The images of the directories the shop configured. Nothing outside a configured directory
- * can be listed or written, and only real images are uploaded.
+ * The files of the directories the shop configured, each holding either images or documents.
+ * Nothing outside a configured directory can be listed or written, and an upload must be what
+ * its directory holds.
  *
- * @phpstan-type Directory array{label: string, path: string, url: string, writable: bool}
+ * @phpstan-type Directory array{label: string, path: string, url: string, writable: bool, type: string}
  * @phpstan-type Image array{name: string, path: string, url: string, size: int, version: int}
  */
 final class MediaLibrary
@@ -20,10 +21,42 @@ final class MediaLibrary
     /** A search stops there, so that a huge tree cannot hang the request. */
     private const MAX_SCANNED = 50_000;
 
-    private const LISTED = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'];
+    public const IMAGES = 'images';
 
-    /** Detected content type => extension of the saved file. No SVG: it can carry scripts. */
-    private const UPLOADABLE = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
+    public const DOCUMENTS = 'documents';
+
+    private const LISTED = [
+        self::IMAGES => ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'],
+        self::DOCUMENTS => ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'odt', 'ods', 'odp', 'txt', 'csv', 'zip'],
+    ];
+
+    /** Detected content type => extension of the saved file. No SVG nor HTML: they can carry scripts. */
+    private const UPLOADABLE = [
+        self::IMAGES => ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'],
+        self::DOCUMENTS => [
+            'application/pdf' => 'pdf',
+            'application/msword' => 'doc',
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document' => 'docx',
+            'application/vnd.ms-excel' => 'xls',
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' => 'xlsx',
+            'application/vnd.ms-powerpoint' => 'ppt',
+            'application/vnd.openxmlformats-officedocument.presentationml.presentation' => 'pptx',
+            'application/vnd.oasis.opendocument.text' => 'odt',
+            'application/vnd.oasis.opendocument.spreadsheet' => 'ods',
+            'application/vnd.oasis.opendocument.presentation' => 'odp',
+            'text/plain' => 'txt',
+            'text/csv' => 'csv',
+            'application/zip' => 'zip',
+        ],
+    ];
+
+    /** Office files are containers: some servers only recognise the container. The name then tells which. */
+    private const CONTAINERS = [
+        'application/zip' => ['docx', 'xlsx', 'pptx', 'odt', 'ods', 'odp'],
+        'application/x-ole-storage' => ['doc', 'xls', 'ppt'],
+        'application/CDFV2' => ['doc', 'xls', 'ppt'],
+        'text/plain' => ['csv'],
+    ];
 
     /** @param array<string, Directory> $directories */
     public function __construct(
@@ -33,15 +66,19 @@ final class MediaLibrary
     }
 
     /**
-     * The folders and images of one folder; with a search term, the matching images of the folder
-     * and everything below it. Newest first.
+     * The folders and files of one folder; with a search term, the matching files of the folder
+     * and everything below it. Newest first. Only the directories of the asked type are offered.
      *
      * @return array{directories: list<array{key: string, label: string, writable: bool}>, directory: string, folder: string, folders: list<string>, files: list<Image>, page: int, pages: int, total: int, truncated: bool}
      */
-    public function browse(string $key = '', string $folder = '', string $search = '', int $page = 1): array
+    public function browse(string $key = '', string $folder = '', string $search = '', int $page = 1, string $type = self::IMAGES): array
     {
-        $key = '' === $key ? (string) array_key_first($this->directories) : $key;
-        $directory = $this->directory($key);
+        $offered = array_filter($this->directories, static fn (array $directory): bool => $directory['type'] === $type);
+        $key = '' === $key ? (string) array_key_first($offered) : $key;
+        if ([] === $offered) {
+            return ['directories' => [], 'directory' => '', 'folder' => '', 'folders' => [], 'files' => [], 'page' => 1, 'pages' => 1, 'total' => 0, 'truncated' => false];
+        }
+        $directory = $offered[$key] ?? throw new MediaException(MediaException::UNKNOWN_DIRECTORY);
         $folder = trim($folder, '/');
         $search = trim($search);
 
@@ -72,7 +109,7 @@ final class MediaLibrary
 
                     continue;
                 }
-                if (!\in_array(strtolower($entry->getExtension()), self::LISTED, true) || ('' !== $search && false === mb_stripos($name, $search))) {
+                if (!\in_array(strtolower($entry->getExtension()), self::LISTED[$type], true) || ('' !== $search && false === mb_stripos($name, $search))) {
                     continue;
                 }
 
@@ -92,7 +129,7 @@ final class MediaLibrary
         }
 
         $list = [];
-        foreach ($this->directories as $name => $configured) {
+        foreach ($offered as $name => $configured) {
             $list[] = ['key' => (string) $name, 'label' => $configured['label'], 'writable' => $configured['writable']];
         }
 
@@ -126,11 +163,7 @@ final class MediaLibrary
             throw new MediaException(MediaException::NO_FILE);
         }
 
-        // The type comes from the content: the name and the type sent by the browser are not trusted.
-        $extension = self::UPLOADABLE[(string) $file->getMimeType()] ?? null;
-        if (null === $extension || false === @getimagesize($file->getPathname())) {
-            throw new MediaException(MediaException::NOT_AN_IMAGE);
-        }
+        $extension = self::extension($file, $directory['type']);
 
         if (!is_dir($directory['path']) && !@mkdir($directory['path'], 0o775, true) && !is_dir($directory['path'])) {
             throw new MediaException(MediaException::NOT_WRITABLE);
@@ -154,17 +187,20 @@ final class MediaLibrary
     }
 
     /**
-     * One image of a directory, with the same restrictions as the listing.
+     * One file of a directory, with the same restrictions as the listing.
      *
      * @return array{file: string, url: string}
      */
-    public function find(string $key, string $path): array
+    public function find(string $key, string $path, string $type = self::IMAGES): array
     {
         $directory = $this->directory($key);
+        if ($directory['type'] !== $type) {
+            throw new MediaException(MediaException::UNKNOWN_FILE);
+        }
         $root = realpath($directory['path']);
         $name = basename($path);
         $folder = \dirname($path);
-        if (false === $root || str_starts_with($name, '.') || !\in_array(strtolower(pathinfo($name, \PATHINFO_EXTENSION)), self::LISTED, true)) {
+        if (false === $root || str_starts_with($name, '.') || !\in_array(strtolower(pathinfo($name, \PATHINFO_EXTENSION)), self::LISTED[$type], true)) {
             throw new MediaException(MediaException::UNKNOWN_FILE);
         }
 
@@ -174,6 +210,28 @@ final class MediaLibrary
         }
 
         return ['file' => $file, 'url' => $this->image($directory, $path, 0, 0)['url']];
+    }
+
+    /** The type comes from the content: the name and the type sent by the browser are not trusted. */
+    private static function extension(UploadedFile $file, string $type): string
+    {
+        $mime = (string) $file->getMimeType();
+        $claimed = strtolower($file->getClientOriginalExtension());
+
+        if (self::DOCUMENTS === $type) {
+            if (\in_array($claimed, self::CONTAINERS[$mime] ?? [], true)) {
+                return $claimed;
+            }
+
+            return self::UPLOADABLE[$type][$mime] ?? throw new MediaException(MediaException::NOT_A_DOCUMENT);
+        }
+
+        $extension = self::UPLOADABLE[self::IMAGES][$mime] ?? null;
+        if (null === $extension || false === @getimagesize($file->getPathname())) {
+            throw new MediaException(MediaException::NOT_AN_IMAGE);
+        }
+
+        return $extension;
     }
 
     /** @return Directory */
@@ -247,6 +305,6 @@ final class MediaLibrary
     {
         $slug = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower((string) transliterator_transliterate('Any-Latin; Latin-ASCII', $name))), '-');
 
-        return '' === $slug ? 'image' : substr($slug, 0, 100);
+        return '' === $slug ? 'file' : substr($slug, 0, 100);
     }
 }

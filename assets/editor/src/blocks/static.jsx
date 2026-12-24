@@ -1,6 +1,7 @@
 // Blocks drawn here and by templates/shop/block: keep both identical (the parity test checks it).
 import { colorField } from '../fields/ColorField';
 import { itemAltFromLibrary } from '../media/alt';
+import { fileField } from '../media/FileField';
 import { imageField } from '../media/ImageField';
 import { linkField } from '../fields/LinkField';
 import { ALIGN_CLASSES, classes, color, url } from '../values';
@@ -189,13 +190,13 @@ const promoBanner = (t, env) => ({
   },
 });
 
-const downloads = (t) => ({
+const downloads = (t, env) => ({
   label: t('Downloads'),
   fields: {
     title: { type: 'text', label: t('Title') },
     items: list(t, t('Files'), {
       label: { type: 'text', label: t('Name') },
-      url: { type: 'text', label: t('File address') },
+      url: fileField(t, t('File address'), env?.media),
       description: { type: 'text', label: t('Description') },
     }, { label: '', url: '', description: '' }, 'label'),
   },
@@ -222,5 +223,5 @@ export const staticBlocks = (t, env) => ({
   Faq: faq(t),
   Logos: logos(t, env),
   PromoBanner: promoBanner(t, env),
-  Downloads: downloads(t),
+  Downloads: downloads(t, env),
 });

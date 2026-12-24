@@ -20,4 +20,6 @@ final class MediaException extends \RuntimeException
     public const NOT_WRITABLE = 'not_writable';
 
     public const UNKNOWN_FILE = 'unknown_file';
+
+    public const NOT_A_DOCUMENT = 'not_a_document';
 }

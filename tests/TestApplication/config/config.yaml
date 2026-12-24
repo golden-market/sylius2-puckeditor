@@ -15,4 +15,5 @@ golden_market_sylius_puck_editor:
             # Uploads of the tests and of a local trial
             uploads: { label: 'Uploads', path: '%kernel.project_dir%/public/media/puck-test', url: '/media/puck-test', writable: true }
             # A folder of the project that is only browsed: see MediaLibraryTest
+            documents: { label: 'Documents', path: '%kernel.project_dir%/public/media/puck-doc-test', url: '/media/puck-doc-test', writable: true, type: 'documents' }
             archive: { label: 'Archive', path: '%kernel.project_dir%/../../../tests/fixtures/media', url: '/media/archive' }
