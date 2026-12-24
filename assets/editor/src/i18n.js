@@ -18,6 +18,8 @@ const FR = {
   Cell: 'Cellule', 'Cells (one per column, in order)': 'Cellules (une par colonne, dans l\'ordre)',
   'Heading of the product column': 'Titre de la colonne des produits', 'Name shown when no product is chosen': 'Nom affiché sans produit choisi',
   'Add column headings and rows': 'Ajoutez des titres de colonnes et des lignes', 'A table block is empty.': 'Un bloc tableau est vide.',
+  Video: 'Vidéo', 'Video address (YouTube, Vimeo, MP4)': 'Adresse de la vidéo (YouTube, Vimeo, MP4)',
+  'Paste the address of a video': "Collez l'adresse d'une vidéo", 'A video block is empty.': 'Un bloc vidéo est vide.',
   Save: 'Enregistrer', Preview: 'Aperçu', Back: 'Retour', 'Saving…': 'Enregistrement…', 'Page saved.': 'Page enregistrée.',
   'The page could not be saved.': "La page n'a pas pu être enregistrée.",
   'Choose an image': 'Choisir une image', 'Change the image': "Changer d'image", 'Remove the image': "Retirer l'image",

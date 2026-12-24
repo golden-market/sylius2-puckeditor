@@ -4,7 +4,7 @@ import { itemAltFromLibrary } from '../media/alt';
 import { fileField } from '../media/FileField';
 import { imageField } from '../media/ImageField';
 import { linkField } from '../fields/LinkField';
-import { ALIGN_CLASSES, classes, color, nowrap, url } from '../values';
+import { ALIGN_CLASSES, classes, color, nowrap, url, video } from '../values';
 import { alignmentField } from './heading';
 
 const yesNo = (t) => [{ label: t('No'), value: false }, { label: t('Yes'), value: true }];
@@ -257,6 +257,27 @@ const dataTable = (t, env) => ({
   },
 });
 
+const videoBlock = (t) => ({
+  label: t('Video'),
+  fields: {
+    url: { type: 'text', label: t('Video address (YouTube, Vimeo, MP4)') },
+    title: { type: 'text', label: t('Title') },
+  },
+  defaultProps: { url: '', title: '' },
+  render: ({ url: address, title, puck }) => {
+    const player = video(address);
+    if (!player) return empty(puck, t('Paste the address of a video'));
+
+    return player.type === 'frame' ? (
+      <div className="puck-video ratio ratio-16x9 mb-3">
+        <iframe src={player.src} title={title || ''} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+      </div>
+    ) : (
+      <video className="puck-video w-100 mb-3" src={player.src} title={title || ''} controls preload="metadata" />
+    );
+  },
+});
+
 const downloads = (t, env) => ({
   label: t('Downloads'),
   fields: {
@@ -291,5 +312,6 @@ export const staticBlocks = (t, env) => ({
   Logos: logos(t, env),
   PromoBanner: promoBanner(t, env),
   DataTable: dataTable(t, env),
+  Video: videoBlock(t),
   Downloads: downloads(t, env),
 });

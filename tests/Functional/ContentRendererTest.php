@@ -95,7 +95,7 @@ final class ContentRendererTest extends KernelTestCase
             foreach ($child->attributes ?? [] as $attribute) {
                 $value = 'style' === $attribute->nodeName ? rtrim($attribute->nodeValue ?? '', ';') : $attribute->nodeValue;
                 // HTML attribute names are not case sensitive (React writes srcSet, fetchPriority), and a boolean one may be empty.
-                $value = \in_array($attribute->nodeName, ['download', 'open'], true) ? '' : $value;
+                $value = \in_array($attribute->nodeName, ['download', 'open', 'allowfullscreen', 'controls'], true) ? '' : $value;
                 $attributes[] = sprintf('%s="%s"', $attribute->nodeName, $value);
             }
             sort($attributes);

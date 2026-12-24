@@ -23,6 +23,7 @@ final class ContentExtension extends AbstractExtension
             new TwigFunction('puck_blocks', $this->render(...), ['needs_environment' => true, 'is_safe' => ['html']]),
             new TwigFunction('puck_color', self::color(...)),
             new TwigFunction('puck_url', self::url(...)),
+            new TwigFunction('puck_video', self::video(...)),
         ];
     }
 
@@ -58,6 +59,24 @@ final class ContentExtension extends AbstractExtension
         $value = \is_scalar($value) ? (string) $value : '';
 
         return preg_replace('/(?<=\d) (?=[€%£$])|(?<=[<>≤≥]) (?=\d)/u', "\u{00A0}", $value) ?? $value;
+    }
+
+    /**
+     * The player of a video address: YouTube, Vimeo, or an MP4/WebM file.
+     *
+     * @return array{type: string, src: string}|null
+     */
+    public static function video(mixed $value): ?array
+    {
+        $address = self::url($value);
+        if (1 === preg_match('#^https?://(?:(?:www\.|m\.)?youtube(?:-nocookie)?\.com/(?:watch\?(?:[^\#]*&)?v=|v/|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})#i', $address, $match)) {
+            return ['type' => 'frame', 'src' => sprintf('https://www.youtube-nocookie.com/embed/%s?rel=0', $match[1])];
+        }
+        if (1 === preg_match('#^https?://(?:www\.|player\.)?vimeo\.com/(?:video/)?(\d+)#i', $address, $match)) {
+            return ['type' => 'frame', 'src' => 'https://player.vimeo.com/video/' . $match[1]];
+        }
+
+        return 1 === preg_match('#\.(mp4|webm)(\?.*)?$#i', $address) ? ['type' => 'file', 'src' => $address] : null;
     }
 
     public static function color(mixed $value): ?string

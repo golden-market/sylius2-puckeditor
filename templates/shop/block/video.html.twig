@@ -1,0 +1,10 @@
+{% set video = puck_video(props.url|default) %}
+{% if video %}
+    {% if video.type == 'frame' %}
+        <div class="puck-video ratio ratio-16x9 mb-3">
+            <iframe src="{{ video.src }}" title="{{ props.title|default('') }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    {% else %}
+        <video class="puck-video w-100 mb-3" src="{{ video.src }}" title="{{ props.title|default('') }}" controls preload="metadata"></video>
+    {% endif %}
+{% endif %}

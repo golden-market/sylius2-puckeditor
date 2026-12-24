@@ -379,6 +379,38 @@
           }
         ]
       }
+    },
+    {
+      "type": "Video",
+      "props": {
+        "id": "Video-1",
+        "url": "https://www.youtube.com/v/e3T0RqRJnlc",
+        "title": "Tuto \"yeux\""
+      }
+    },
+    {
+      "type": "Video",
+      "props": {
+        "id": "Video-2",
+        "url": "/media/film.mp4",
+        "title": ""
+      }
+    },
+    {
+      "type": "Video",
+      "props": {
+        "id": "Video-3",
+        "url": "javascript:alert(1)",
+        "title": ""
+      }
+    },
+    {
+      "type": "Video",
+      "props": {
+        "id": "Video-4",
+        "url": "https://vimeo.com/76979871",
+        "title": ""
+      }
     }
   ]
 }

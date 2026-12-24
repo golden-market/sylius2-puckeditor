@@ -34,7 +34,9 @@
                             {% endif %}
                         </td>
                         {% for column in columns %}
-                            <td data-label="{{ column.label|default('')|puck_nowrap }}"><span class="puck-pre">{{ row.cells[loop.index0].text|default('')|puck_nowrap }}</span></td>
+                            {# No space inside an empty cell: the phone layout hides it with td:empty #}
+                            {% set text = row.cells[loop.index0].text|default('') %}
+                            <td data-label="{{ column.label|default('')|puck_nowrap }}">{% if text is not same as('') %}<span class="puck-pre">{{ text|puck_nowrap }}</span>{% endif %}</td>
                         {% endfor %}
                     </tr>
                 {% endfor %}

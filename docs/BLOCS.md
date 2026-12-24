@@ -95,6 +95,12 @@ Pour chercher un produit ou une catégorie, taper son nom ou son code. Les flèc
 |---|---|---|---|
 | **Tableau** | Délais, tarifs, étapes | titre, titres des colonnes, lignes : une cellule par colonne (texte, lien, image) | sans aucun titre de colonne, pas d'en-tête ; en fiches empilées sur téléphone |
 
+### Vidéo
+
+| Bloc | Usage | Réglages | À savoir |
+|---|---|---|---|
+| **Vidéo** | Montrer une vidéo | adresse, titre | YouTube (domaine `youtube-nocookie.com`), Vimeo ou fichier MP4/WebM ; la vidéo suit la largeur disponible |
+
 ### Confiance et marketing
 
 | Bloc | À quoi il sert | Réglages | À savoir |

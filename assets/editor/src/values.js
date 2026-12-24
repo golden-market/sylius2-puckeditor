@@ -23,3 +23,14 @@ export const clamp = (value, min, max, fallback) => {
 
 /** An amount stays on one line with its sign: "< 49 €" never breaks before "€". Same as puck_nowrap in Twig. */
 export const nowrap = (value) => String(value ?? '').replace(/(?<=\d) (?=[€%£$])|(?<=[<>≤≥]) (?=\d)/g, '\u00a0');
+
+/** The player of a video address: YouTube, Vimeo, or an MP4/WebM file. Same as puck_video in Twig. */
+export const video = (value) => {
+  const address = url(value);
+  const youtube = /^https?:\/\/(?:(?:www\.|m\.)?youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|v\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/i.exec(address);
+  if (youtube) return { type: 'frame', src: `https://www.youtube-nocookie.com/embed/${youtube[1]}?rel=0` };
+  const vimeo = /^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)/i.exec(address);
+  if (vimeo) return { type: 'frame', src: `https://player.vimeo.com/video/${vimeo[1]}` };
+
+  return /\.(mp4|webm)(\?.*)?$/i.test(address) ? { type: 'file', src: address } : null;
+};
