@@ -62,3 +62,23 @@
 @media (max-width: 575.98px) {
     figure.figure img[style] { width: 100% !important; }
 }
+
+/* Page sections: a plain layout that a shop can restyle. */
+.puck-section { margin-bottom: 2.5rem; }
+.puck-kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .875rem; }
+.puck-intro { text-align: center; }
+.puck-intro__text { max-width: 48rem; margin-inline: auto; }
+.puck-numbered--tinted { background: #f8f5f2; padding: 2rem; }
+.puck-numbered__grid { display: flex; flex-direction: column; gap: 2rem; }
+.puck-numbered__image img { display: block; max-width: 100%; height: auto; }
+.puck-numbered__list { list-style: none; padding: 0; }
+.puck-numbered__list li { display: grid; grid-template-columns: 2.5rem 1fr; column-gap: .75rem; padding-block: .75rem; border-bottom: 1px solid #ddd; }
+.puck-numbered__list li > span { grid-row: span 2; }
+.puck-numbered__list li > :not(span) { grid-column: 2; margin-bottom: .25rem; }
+.puck-names__columns { display: flex; justify-content: center; gap: 4rem; }
+.puck-names__columns ul { list-style: none; padding: 0; margin: 0; }
+.puck-names__image { display: block; width: 100%; height: auto; }
+@media (min-width: 768px) {
+    .puck-numbered__grid { flex-direction: row; align-items: center; }
+    .puck-numbered__image, .puck-numbered__body { flex: 1 1 0; min-width: 0; }
+}

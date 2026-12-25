@@ -1,0 +1,13 @@
+{% set kicker = props.kicker|default('') %}
+{% set title = props.title|default('') %}
+{% set text = props.text|default('') %}
+{% set anchor = props.anchor|default('') %}
+{% if kicker is not same as('') or title is not same as('') or text is not same as('') %}
+    <section class="puck-section puck-intro"{% if anchor matches '/^[a-z0-9-]+$/' %} id="{{ anchor }}"{% endif %}>
+        <div class="puck-section__inner">
+            {% if kicker is not same as('') %}<h2 class="puck-kicker">{{ kicker }}</h2>{% endif %}
+            {% if title is not same as('') %}{% set tag = kicker is same as('') ? 'h2' : 'h3' %}<{{ tag }}>{{ title }}</{{ tag }}>{% endif %}
+            {% if text is not same as('') %}<p class="puck-pre puck-intro__text">{{ text }}</p>{% endif %}
+        </div>
+    </section>
+{% endif %}

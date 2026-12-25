@@ -24,6 +24,7 @@ const hero = (t, env) => ({
   fields: {
     image: imageField(t, t('Image'), env?.media),
     mobileImage: imageField(t, t('Image on mobile (optional)'), env?.media),
+    imageAlt: { type: 'text', label: t('Alternative text') },
     title: { type: 'text', label: t('Title') },
     text: { type: 'textarea', label: t('Text') },
     buttonLabel: { type: 'text', label: t('Button label') },
@@ -31,8 +32,8 @@ const hero = (t, env) => ({
     alignment: alignments(t),
     height: { type: 'select', label: t('Height'), options: options(t, [['Small', 'small'], ['Medium', 'medium'], ['Large', 'large']]) },
   },
-  defaultProps: { image: '', mobileImage: '', title: t('Title'), text: '', buttonLabel: '', buttonUrl: '', alignment: 'center', height: 'medium' },
-  render: ({ image, mobileImage, title, text, buttonLabel, buttonUrl, alignment, height }) => (
+  defaultProps: { image: '', mobileImage: '', imageAlt: '', title: t('Title'), text: '', buttonLabel: '', buttonUrl: '', alignment: 'center', height: 'medium' },
+  render: ({ image, mobileImage, imageAlt, title, text, buttonLabel, buttonUrl, alignment, height }) => (
     <section
       className={classes(
         'puck-hero',
@@ -44,7 +45,7 @@ const hero = (t, env) => ({
       {url(image) ? (
         <picture>
           {url(mobileImage) ? <source media="(max-width: 767px)" srcSet={url(mobileImage)} /> : null}
-          <img src={url(image)} alt="" fetchPriority="high" />
+          <img src={url(image)} alt={imageAlt || ''} fetchPriority="high" />
         </picture>
       ) : null}
       <div className="puck-hero__body">

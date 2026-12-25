@@ -8,6 +8,9 @@ export const IMAGE_WIDTHS = [100, 75, 50, 33, 25];
 
 export const classes = (...names) => names.filter(Boolean).join(' ') || undefined;
 
+/** An id for links within the page. */
+export const anchor = (value) => (/^[a-z0-9-]+$/.test(value || '') ? value : undefined);
+
 export const color = (value) => (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value || '') ? value : undefined);
 
 // http(s), mailto, tel, or a path of the site: never "javascript:" and the like

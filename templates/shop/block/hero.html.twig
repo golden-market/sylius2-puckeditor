@@ -6,7 +6,7 @@
     {% if image %}
         <picture>
             {% if mobile %}<source media="(max-width: 767px)" srcset="{{ mobile }}">{% endif %}
-            <img src="{{ image }}" alt="" fetchpriority="high">
+            <img src="{{ image }}" alt="{{ props.imageAlt|default('') }}" fetchpriority="high">
         </picture>
     {% endif %}
     <div class="puck-hero__body">

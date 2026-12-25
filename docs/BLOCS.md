@@ -63,7 +63,10 @@ Les libellés ci-dessous sont ceux de l'interface en français. L'éditeur suit 
 | **Texte** | Paragraphes mis en forme : gras, listes, liens, tableaux existants | contenu, alignement, marge intérieure, couleurs, bordure | |
 | **Image** | Une image, avec lien éventuel | image, texte alternatif, légende, lien, nouvelle fenêtre, largeur (100 à 25 %), alignement, coins arrondis | renseigner le texte alternatif |
 | **Bouton** | Un appel à l'action | libellé, lien, style, taille, alignement, nouvelle fenêtre | n'apparaît que s'il a un libellé **et** un lien |
-| **Bannière** | Grande zone d'accroche en haut de page | image, image sur mobile, titre, texte, bouton, alignement, hauteur | l'image est décorative : mettre le message dans le titre et le texte, pas dans l'image |
+| **Bannière** | Grande zone d'accroche en haut de page | image, image sur mobile, texte alternatif, titre, texte, bouton, alignement, hauteur | mettre le message dans le titre et le texte, pas dans l'image ; le texte alternatif reste vide si l'image est décorative |
+| **Introduction de section** | Surtitre, titre et texte en tête de section | surtitre, titre, texte, ancre | avec un surtitre, c'est lui le titre principal de la section |
+| **Image et liste numérotée** | Présenter une offre ou des services en points numérotés | image, texte alternatif, titre, surtitre, points (titre et texte), note, fond, ancre | les points vides ne sont pas affichés ; la numérotation est automatique |
+| **Noms sur deux colonnes** | Liste de villes, de points de vente, de partenaires | nom de la liste, noms, image sous la liste, ancre | les noms se répartissent seuls entre les deux colonnes |
 | **Questions et réponses** | Questions repliables | titre, liste de questions et réponses | fermées en boutique, ouvertes dans l'éditeur |
 | **Téléchargements** | Liste de fichiers | titre, fichiers : nom, adresse, description | « Choisir un fichier » ouvre la bibliothèque de documents, ou saisir une adresse. Un fichier envoyé est accessible à toute personne qui connaît son adresse |
 

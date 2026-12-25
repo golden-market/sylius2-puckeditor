@@ -1,0 +1,33 @@
+{% set src = puck_url(props.src|default) %}
+{% set title = props.title|default('') %}
+{% set kicker = props.kicker|default('') %}
+{% set note = props.note|default('') %}
+{% set anchor = props.anchor|default('') %}
+{% set points = props.items|default([])|filter(item => item.title|default('') is not same as('') or item.text|default('') is not same as('')) %}
+{% if src or points|length or title is not same as('') or kicker is not same as('') or note is not same as('') %}
+    <section class="puck-section puck-numbered{{ props.background|default('') is same as('tinted') ? ' puck-numbered--tinted' }}"{% if anchor matches '/^[a-z0-9-]+$/' %} id="{{ anchor }}"{% endif %}>
+        <div class="puck-section__inner puck-numbered__grid">
+            {% if src %}
+                <div class="puck-numbered__image">
+                    <img src="{{ src }}" alt="{{ props.alt|default('') }}" loading="lazy">
+                </div>
+            {% endif %}
+            <div class="puck-numbered__body">
+                {% if title is not same as('') %}<h2>{{ title }}</h2>{% endif %}
+                {% if kicker is not same as('') %}<p class="puck-kicker">{{ kicker }}</p>{% endif %}
+                {% if points|length %}
+                    <ul class="puck-numbered__list">
+                        {% for item in points %}
+                            <li>
+                                <span aria-hidden="true">{{ '%02d'|format(loop.index) }}</span>
+                                {% if item.title|default('') is not same as('') %}<h3>{{ item.title }}</h3>{% endif %}
+                                {% if item.text|default('') is not same as('') %}<p class="puck-pre">{{ item.text }}</p>{% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+                {% if note is not same as('') %}<p class="puck-pre puck-numbered__note">{{ note }}</p>{% endif %}
+            </div>
+        </div>
+    </section>
+{% endif %}

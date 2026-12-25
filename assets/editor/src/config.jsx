@@ -2,13 +2,14 @@ import { dynamicBlocks } from './blocks/dynamic';
 import { grid } from './blocks/grid';
 import { heading } from './blocks/heading';
 import { image } from './blocks/image';
+import { sectionBlocks } from './blocks/sections';
 import { spacer } from './blocks/spacer';
 import { staticBlocks } from './blocks/static';
 import { textBlock } from './blocks/textBlock';
 import { translator } from './i18n';
 
 const CATEGORIES = [
-  ['content', 'Content', ['Heading', 'TextBlock', 'Image', 'Video', 'Button', 'Hero', 'Faq', 'DataTable', 'Downloads']],
+  ['content', 'Content', ['Heading', 'TextBlock', 'Image', 'Video', 'Button', 'Hero', 'SectionIntro', 'NumberedSection', 'NameColumns', 'Faq', 'DataTable', 'Downloads']],
   ['layout', 'Layout', ['Grid', 'Spacer']],
   ['products', 'Products', ['ProductGrid', 'FeaturedProduct', 'CategoryTiles', 'ProductTable', 'Comparison', 'ShoppableImage']],
   ['trust', 'Trust and marketing', ['Reassurance', 'Logos', 'PromoBanner']],
@@ -38,6 +39,7 @@ export const buildConfig = (locale, extraBlocks = {}, env = undefined) => {
       Grid: grid(t),
       Spacer: spacer(t),
       ...staticBlocks(t, env),
+      ...sectionBlocks(t, env),
       ...dynamicBlocks(t, env),
       ...extraBlocks,
     },

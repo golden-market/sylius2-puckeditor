@@ -2,6 +2,12 @@ import { PUCK_FR } from './puckFr';
 
 // Labels of the blocks and of the plugin; English is the key.
 const FR = {
+  'Section introduction': 'Introduction de section', 'Small heading': 'Surtitre', 'Write the introduction': "Rédigez l'introduction",
+  'Anchor for menu links (letters, digits, hyphens)': 'Ancre pour les liens du menu (lettres, chiffres, tirets)',
+  'Image and numbered list': 'Image et liste numérotée', 'Note under the list': 'Note sous la liste', Background: 'Fond', Tinted: 'Teinté',
+  'Add a title and points': 'Ajoutez un titre et des points', 'Names in two columns': 'Noms sur deux colonnes',
+  'Name of the list (read aloud by screen readers)': "Nom de la liste (lu par les lecteurs d'écran)", Names: 'Noms',
+  'Image under the list (optional)': 'Image sous la liste (facultatif)', 'Add names': 'Ajoutez des noms',
   Heading: 'Titre', Text: 'Texte', Level: 'Niveau', Alignment: 'Alignement', Left: 'Gauche', Centre: 'Centre', Right: 'Droite',
   Justified: 'Justifié', 'Text colour': 'Couleur du texte', 'Background colour': 'Couleur de fond', Content: 'Contenu',
   Padding: 'Marge intérieure', None: 'Aucune', Small: 'Petite', Normal: 'Normale', Large: 'Grande', Border: 'Bordure',

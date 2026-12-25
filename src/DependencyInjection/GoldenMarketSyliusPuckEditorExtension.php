@@ -30,6 +30,7 @@ final class GoldenMarketSyliusPuckEditorExtension extends Extension implements P
         'PromoBanner' => 'promo_banner', 'Downloads' => 'downloads', 'DataTable' => 'data_table', 'ProductTable' => 'product_table', 'Video' => 'video',
         'ProductGrid' => 'product_grid', 'FeaturedProduct' => 'featured_product', 'CategoryTiles' => 'category_tiles',
         'Comparison' => 'comparison', 'ShoppableImage' => 'shoppable_image',
+        'SectionIntro' => 'section_intro', 'NumberedSection' => 'numbered_section', 'NameColumns' => 'name_columns',
     ];
 
     public function load(array $configs, ContainerBuilder $container): void

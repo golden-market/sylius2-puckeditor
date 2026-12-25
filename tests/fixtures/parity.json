@@ -411,6 +411,148 @@
         "url": "https://vimeo.com/76979871",
         "title": ""
       }
+    },
+    {
+      "type": "Hero",
+      "props": {
+        "id": "Hero-alt",
+        "image": "/media/flags.webp",
+        "mobileImage": "",
+        "imageAlt": "Drapeaux \"du monde\"",
+        "title": "",
+        "text": "Texte",
+        "buttonLabel": "",
+        "buttonUrl": "",
+        "alignment": "center",
+        "height": "medium"
+      }
+    },
+    {
+      "type": "SectionIntro",
+      "props": {
+        "id": "SectionIntro-1",
+        "kicker": "Qui ?",
+        "title": "Présence <ici>",
+        "text": "Ligne 1\nLigne 2",
+        "anchor": "presentation"
+      }
+    },
+    {
+      "type": "SectionIntro",
+      "props": {
+        "id": "SectionIntro-2",
+        "kicker": "",
+        "title": "Sans surtitre",
+        "text": "",
+        "anchor": "Pas \"valide\""
+      }
+    },
+    {
+      "type": "SectionIntro",
+      "props": {
+        "id": "SectionIntro-3",
+        "kicker": "",
+        "title": "",
+        "text": "",
+        "anchor": "vide"
+      }
+    },
+    {
+      "type": "NumberedSection",
+      "props": {
+        "id": "NumberedSection-1",
+        "src": "/media/a.webp",
+        "alt": "Chocolats",
+        "title": "Notre offre",
+        "kicker": "Zones",
+        "items": [
+          {
+            "title": "Beauté",
+            "text": "Parfums"
+          },
+          {
+            "title": "",
+            "text": ""
+          },
+          {
+            "title": "Mode",
+            "text": ""
+          }
+        ],
+        "note": "Conditions",
+        "background": "tinted",
+        "anchor": "marques"
+      }
+    },
+    {
+      "type": "NumberedSection",
+      "props": {
+        "id": "NumberedSection-2",
+        "src": "javascript:alert(1)",
+        "alt": "",
+        "title": "",
+        "kicker": "",
+        "items": [],
+        "note": "",
+        "background": "none",
+        "anchor": ""
+      }
+    },
+    {
+      "type": "NameColumns",
+      "props": {
+        "id": "NameColumns-1",
+        "label": "Villes",
+        "items": [
+          {
+            "name": "Bruxelles"
+          },
+          {
+            "name": "Genève"
+          },
+          {
+            "name": "Paris"
+          },
+          {
+            "name": ""
+          },
+          {
+            "name": "Londres"
+          },
+          {
+            "name": "Rome"
+          },
+          {
+            "name": "La Haye"
+          }
+        ],
+        "image": "/media/v.png",
+        "anchor": "villes"
+      }
+    },
+    {
+      "type": "NameColumns",
+      "props": {
+        "id": "NameColumns-2",
+        "label": "",
+        "items": [
+          {
+            "name": "Seul"
+          }
+        ],
+        "image": "",
+        "anchor": ""
+      }
+    },
+    {
+      "type": "NameColumns",
+      "props": {
+        "id": "NameColumns-3",
+        "label": "",
+        "items": [],
+        "image": "",
+        "anchor": ""
+      }
     }
   ]
 }

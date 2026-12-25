@@ -1,0 +1,23 @@
+{% set names = [] %}
+{% for item in props.items|default([]) %}
+    {% if item.name|default('') is not same as('') %}{% set names = names|merge([item.name]) %}{% endif %}
+{% endfor %}
+{% set image = puck_url(props.image|default) %}
+{% set anchor = props.anchor|default('') %}
+{% if names or image %}
+    <section class="puck-section puck-names"{% if anchor matches '/^[a-z0-9-]+$/' %} id="{{ anchor }}"{% endif %}>
+        {% if names %}
+            {% set half = (names|length + 1) // 2 %}
+            <div class="puck-names__columns" role="group"{% if props.label|default('') is not same as('') %} aria-label="{{ props.label }}"{% endif %}>
+                {% for column in [names|slice(0, half), names|slice(half)] %}
+                    {% if column %}
+                        <ul>
+                            {% for name in column %}<li>{{ name }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% if image %}<img class="puck-names__image" src="{{ image }}" alt="" loading="lazy">{% endif %}
+    </section>
+{% endif %}
