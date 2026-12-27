@@ -25,7 +25,7 @@ export const check = (data, unavailable, t) => {
     if (type === 'Video' && !props.url) warn('A video block is empty.');
     if (type === 'Comparison' && (props.products?.length || 0) < 2) warn('A comparison table needs two products.');
     if (type === 'ProductGrid' && ((props.source === 'manual' && !props.products?.length) || (props.source === 'category' && !props.category))) warn('A product block is empty.');
-    if (unavailable.get(props.id)?.length) warn('Not shown in the shop (disabled, not in this channel or without variant):', unavailable.get(props.id).join(', '));
+    if (unavailable.get(props.id)?.length) warn('Not shown in the shop (disabled, out of stock, not in this channel or without variant):', unavailable.get(props.id).join(', '));
   });
   if (mainTitles > 1) warn('The page has more than one main title (H1).');
 

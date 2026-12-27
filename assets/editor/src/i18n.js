@@ -108,7 +108,7 @@ const FR = {
   "Shoppable image": "Image à produits",
   "Position from the left (%)": "Position depuis la gauche (%)",
   "Position from the top (%)": "Position depuis le haut (%)",
-  "Not shown in the shop (disabled, not in this channel or without variant):": "Non affiché en boutique (désactivé, hors canal ou sans déclinaison) :",
+  "Not shown in the shop (disabled, out of stock, not in this channel or without variant):": "Non affiché en boutique (désactivé, en rupture, hors canal ou sans déclinaison) :",
   "This block could not be displayed.": "Ce bloc n'a pas pu être affiché.",
   "Nothing to show yet: choose what to display.": "Rien à afficher : choisissez le contenu.",
   "Layout": "Mise en page",

@@ -44,7 +44,7 @@ const ServerBlock = ({ type, props, env, t }) => {
   return (
     <>
       {result?.unavailable?.length ? (
-        <p className="alert alert-warning py-1 small">{t('Not shown in the shop (disabled, not in this channel or without variant):')} {result.unavailable.join(', ')}</p>
+        <p className="alert alert-warning py-1 small">{t('Not shown in the shop (disabled, out of stock, not in this channel or without variant):')} {result.unavailable.join(', ')}</p>
       ) : null}
       {visible
         // Links must not leave the editor.
