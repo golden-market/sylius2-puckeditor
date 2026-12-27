@@ -50,6 +50,26 @@ final class CatalogBlocksTest extends AbstractAdminTestCase
         self::assertSame(['PUCK_HIDDEN', 'PUCK_NOPE', 'PUCK_EMPTY'], $block['unavailable']);
     }
 
+    public function testSoldOutProductsAreLeftOutAndReported(): void
+    {
+        $variant = self::getContainer()->get('sylius.repository.product_variant')->findOneBy(['code' => 'PUCK_CAP_V']);
+        $variant->setTracked(true);
+        $variant->setOnHand(0);
+        $this->entityManager()->flush();
+
+        try {
+            foreach ([['source' => 'manual', 'products' => ['PUCK_HAT', 'PUCK_CAP']], ['source' => 'category', 'category' => 'PUCK_HATS'], ['source' => 'latest', 'count' => 24]] as $props) {
+                $html = $this->block('ProductGrid', $props)['html'];
+                self::assertStringContainsString('Puck hat', $html);
+                self::assertStringNotContainsString('Puck cap', $html);
+            }
+            self::assertSame(['PUCK_CAP'], $this->block('ProductGrid', ['source' => 'manual', 'products' => ['PUCK_CAP']])['unavailable']);
+        } finally {
+            $variant->setTracked(false);
+            $this->entityManager()->flush();
+        }
+    }
+
     public function testTheOtherCatalogBlocks(): void
     {
         self::assertStringContainsString('12.34', $this->block('FeaturedProduct', ['product' => 'PUCK_HAT'])['html']);

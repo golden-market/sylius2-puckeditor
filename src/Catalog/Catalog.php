@@ -5,11 +5,13 @@ declare(strict_types=1);
 namespace GoldenMarket\SyliusPuckEditorPlugin\Catalog;
 
 use Doctrine\ORM\EntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use GoldenMarket\SyliusPuckEditorPlugin\Repository\PageRepository;
 use Sylius\Component\Channel\Context\ChannelContextInterface;
 use Sylius\Component\Core\Model\ChannelInterface;
 use Sylius\Component\Core\Model\ProductInterface;
+use Sylius\Component\Core\Model\ProductVariantInterface;
 use Sylius\Component\Core\Model\TaxonInterface;
 use Sylius\Component\Core\Repository\ProductRepositoryInterface;
 use Sylius\Component\Locale\Context\LocaleContextInterface;
@@ -18,7 +20,7 @@ use Symfony\Component\Routing\RouterInterface;
 
 /**
  * What the blocks show from the shop. Blocks store codes, never ids, and only products enabled
- * in the current channel, with something to sell, come out.
+ * in the current channel, with an enabled variant in stock, come out.
  */
 final class Catalog
 {
@@ -62,15 +64,23 @@ final class Catalog
             if (null === $taxon) {
                 return [];
             }
-            $query = $this->products->createShopListQueryBuilder($this->channel(), $taxon, $locale, [], true)
-                ->setMaxResults($count)
-                ->getQuery();
-            /** @var list<ProductInterface> $found */
-            $found = array_values(iterator_to_array(new Paginator($query)));
+            $builder = $this->products->createShopListQueryBuilder($this->channel(), $taxon, $locale, [], true);
         } else {
-            /** @var list<ProductInterface> $found */
-            $found = array_values($this->products->findLatestByChannel($this->channel(), $locale, $count));
+            $repository = $this->products;
+            \assert($repository instanceof EntityRepository);
+            $builder = $repository->createQueryBuilder('o')
+                ->addSelect('translation')
+                ->innerJoin('o.translations', 'translation', 'WITH', 'translation.locale = :locale')
+                ->andWhere(':channel MEMBER OF o.channels')
+                ->andWhere('o.enabled = true')
+                ->orderBy('o.createdAt', 'DESC')
+                ->setParameter('channel', $this->channel())
+                ->setParameter('locale', $locale);
         }
+        // Asked from the database, so that a block is filled even when the newest are sold out.
+        $query = $this->inStock($builder)->setMaxResults($count)->getQuery();
+        /** @var list<ProductInterface> $found */
+        $found = array_values(iterator_to_array(new Paginator($query)));
 
         return array_map($this->localise(...), array_values(array_filter($found, self::sellable(...))));
     }
@@ -191,10 +201,32 @@ final class Catalog
         return null !== $product && self::sellable($product) ? $product : null;
     }
 
-    /** The product card of Sylius fails on a product without a variant. */
+    private function inStock(QueryBuilder $builder): QueryBuilder
+    {
+        $repository = $this->products;
+        \assert($repository instanceof EntityRepository);
+
+        return $builder->andWhere(sprintf(
+            'EXISTS (SELECT stocked.id FROM %s stocked INNER JOIN stocked.variants stock WHERE stocked = o'
+            . ' AND stock.enabled = true AND (stock.tracked = false OR stock.onHand > stock.onHold))',
+            $repository->getClassName(),
+        ));
+    }
+
+    /**
+     * As Sylius's availability checker reads the stock. A product without a variant, on which the
+     * product card of Sylius fails, is not sellable either.
+     */
     private static function sellable(ProductInterface $product): bool
     {
-        return !$product->getEnabledVariants()->isEmpty();
+        foreach ($product->getEnabledVariants() as $variant) {
+            \assert($variant instanceof ProductVariantInterface);
+            if (!$variant->isTracked() || $variant->getOnHand() - $variant->getOnHold() > 0) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function channel(): ChannelInterface

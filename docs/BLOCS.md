@@ -79,7 +79,7 @@ Les libellés ci-dessous sont ceux de l'interface en français. L'éditeur suit 
 
 ### Produits
 
-Ces blocs lisent le catalogue : prix, noms et images restent à jour. Un produit n'apparaît que s'il est **activé**, **dans le canal** et avec **au moins une variante activée** ; sinon l'éditeur l'indique.
+Ces blocs lisent le catalogue : prix, noms et images restent à jour. Un produit n'apparaît que s'il est **activé**, **dans le canal** et avec **au moins une variante activée et en stock** (ou sans suivi de stock) ; sinon l'éditeur l'indique. Une grille en « nouveautés » ou « catégorie » prend les produits suivants pour garder son nombre.
 
 | Bloc | À quoi il sert | Réglages | À savoir |
 |---|---|---|---|
