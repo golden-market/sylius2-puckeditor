@@ -27,6 +27,9 @@
 {% endmacro %}
 
 {% block body %}
+    {% include '@SyliusAdmin/shared/crud/common/sidebar.html.twig' %}
+    {% include '@SyliusAdmin/shared/crud/common/navbar.html.twig' %}
+    <div class="page-wrapper">
     <div class="page-body">
         <div class="container-xl">
             <div class="d-flex align-items-center mb-3">
@@ -41,5 +44,6 @@
                 {% endif %}
             </div>
         </div>
+    </div>
     </div>
 {% endblock %}
