@@ -15,6 +15,7 @@ const FR = {
   Caption: 'Légende', Link: 'Lien', 'Open in a new window': 'Ouvrir dans une nouvelle fenêtre', Width: 'Largeur',
   'Rounded corners': 'Coins arrondis', 'No image': 'Aucune image', Grid: 'Grille', Columns: 'Colonnes',
   'Columns on mobile': 'Colonnes sur mobile', Gap: 'Espacement', Spacer: 'Espace', 'Height (px)': 'Hauteur (px)', Line: 'Trait',
+  'Shared block': 'Bloc partagé', Block: 'Bloc',
   'This image is not available.': "Cette image n'est pas disponible.",
   'Document library': 'Bibliothèque de documents', 'Upload a file': 'Envoyer un fichier', 'Choose a file': 'Choisir un fichier',
   'No document found.': 'Aucun document trouvé.', 'Documents found:': 'Documents trouvés :',

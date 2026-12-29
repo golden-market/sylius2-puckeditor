@@ -1,5 +1,11 @@
 golden_market_puck_editor:
     ui:
+        puck_blocks: "Blocks"
+        puck_block: "Block"
+        new_puck_block: "New block"
+        edit_puck_block: "Edit block"
+        save_block_first: "Save the block to write its content."
+        block_slots: "Codes the shop shows:"
         content: "Content"
         puck_pages: "Pages"
         puck_page: "Page"

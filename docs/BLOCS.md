@@ -53,6 +53,15 @@ Les libellés ci-dessous sont ceux de l'interface en français. L'éditeur suit 
 - **Images** : « Choisir une image » ouvre la bibliothèque (voir plus bas), ou saisir une adresse.
 - **Couleurs** : pastilles du thème, « Autre couleur », ou « Par défaut ».
 
+## Blocs partagés (menu Contenu → Blocs)
+
+Un bloc partagé est un contenu écrit une fois et affiché par son **code** : bandeau, encart, texte répété sur plusieurs pages.
+
+1. **Nouveau bloc** : code (définitif), nom, activé, canaux. Enregistrez.
+2. **Modifier le contenu** pour chaque langue, avec le même éditeur que les pages, puis **Publier**.
+
+Le bloc s'affiche là où un modèle de la boutique l'appelle (les codes prévus sont listés dans le formulaire), ou là où on l'insère avec le composant **Bloc partagé**. Rien n'apparaît s'il est désactivé, absent du canal ou pas encore publié dans la langue. Un bloc n'a ni historique de versions ni modèles de page.
+
 ## Les blocs
 
 ### Contenu

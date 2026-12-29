@@ -1,0 +1,12 @@
+{% extends '@SyliusShop/shared/layout/base.html.twig' %}
+
+{% block title %}{{ name }} | {{ sylius.channel.name }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('bundles/goldenmarketsyliuspuckeditorplugin/shop/blocks.css') }}">
+{% endblock %}
+
+{% block content %}
+    {{ include('@GoldenMarketSyliusPuckEditorPlugin/shop/page/content.html.twig', {content: content}) }}
+{% endblock %}

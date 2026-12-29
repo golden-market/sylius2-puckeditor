@@ -6,3 +6,7 @@ golden_market_puck_editor_admin_pages:
 golden_market_puck_editor_admin_media:
     resource: "admin/media.yaml"
     prefix: '/%sylius_admin.path_name%'
+
+golden_market_puck_editor_admin_blocks:
+    resource: "admin/blocks.yaml"
+    prefix: '/%sylius_admin.path_name%'

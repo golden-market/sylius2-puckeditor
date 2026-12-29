@@ -1,0 +1,44 @@
+{% set form = hookable_metadata.context.form %}
+{% form_theme form '@SyliusAdmin/shared/form_theme.html.twig' %}
+
+<div class="container-xl">
+    {{ form_start(form, {attr: {novalidate: 'novalidate', id: form.vars.id}}) }}
+        {% if form.vars.data.id %}<input type="hidden" name="_method" value="PUT">{% endif %}
+        {{ form_errors(form) }}
+
+        <div class="card mb-3">
+            <div class="card-header"><h2 class="card-title">{{ 'sylius.ui.general'|trans }}</h2></div>
+            <div class="card-body">
+                {{ form_row(form.code) }}
+                {% if puck_block_slots() %}
+                    <div class="alert alert-info">
+                        <p class="mb-1">{{ 'golden_market_puck_editor.ui.block_slots'|trans }}</p>
+                        <ul class="mb-0">
+                            {% for code, place in puck_block_slots() %}<li><code>{{ code }}</code> : {{ place|trans }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+                {{ form_row(form.name) }}
+                {{ form_row(form.enabled) }}
+                {{ form_row(form.channels) }}
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header"><h2 class="card-title">{{ 'golden_market_puck_editor.ui.content'|trans }}</h2></div>
+            <div class="card-body d-flex flex-wrap gap-2">
+                {# Only a saved block can be written #}
+                {% if form.vars.data.id %}
+                    {% for locale in puck_block_locales() %}
+                        <a class="btn btn-primary" data-test-puck-editor="{{ locale }}"
+                           href="{{ path('golden_market_puck_editor_admin_puck_block_content_edit', {id: form.vars.data.id, localeCode: locale}) }}">
+                            {{ 'golden_market_puck_editor.ui.edit_content'|trans }} ({{ locale }})
+                        </a>
+                    {% endfor %}
+                {% else %}
+                    <p class="mb-0">{{ 'golden_market_puck_editor.ui.save_block_first'|trans }}</p>
+                {% endif %}
+            </div>
+        </div>
+    {{ form_end(form) }}
+</div>

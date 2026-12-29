@@ -21,6 +21,9 @@ final class AdminMenuListener
         $content->addChild('golden_market_puck_page_tree', ['route' => 'golden_market_puck_editor_admin_puck_page_tree'])
             ->setLabel('golden_market_puck_editor.ui.page_tree');
 
+        $content->addChild('golden_market_puck_blocks', ['route' => 'golden_market_puck_editor_admin_puck_block_index'])
+            ->setLabel('golden_market_puck_editor.ui.puck_blocks');
+
         // Sylius puts the sections of plugins at the very bottom: move this one under the catalogue.
         $names = array_values(array_diff(array_keys($menu->getChildren()), ['golden_market_puck_editor']));
         $catalog = array_search('catalog', $names, true);

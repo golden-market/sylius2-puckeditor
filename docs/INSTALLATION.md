@@ -140,6 +140,22 @@ golden_market_sylius_puck_editor:
     colors: ['#212529', '#0d6efd', '#ffffff']
 ```
 
+## Appeler un bloc partagé dans un modèle
+
+```twig
+{{ puck_block('bandeau') }}
+{# {montant} est remplacé dans le texte ; avec null, un bloc qui l'utilise n'est pas affiché #}
+{{ puck_block('bandeau', {montant: montant}) }}
+```
+
+Pour lister les emplacements de la boutique dans le formulaire des blocs :
+
+```yaml
+golden_market_sylius_puck_editor:
+    block_slots:
+        bandeau: 'Haut de page'   # code : clé de traduction ou texte
+```
+
 ## Adapter à un projet
 
 ### Modifier le rendu d'un bloc

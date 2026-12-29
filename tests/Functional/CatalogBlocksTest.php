@@ -65,6 +65,8 @@ final class CatalogBlocksTest extends AbstractAdminTestCase
             }
             self::assertSame(['PUCK_CAP'], $this->block('ProductGrid', ['source' => 'manual', 'products' => ['PUCK_CAP']])['unavailable']);
         } finally {
+            // Read again: the requests above may have detached the first object.
+            $variant = self::getContainer()->get('sylius.repository.product_variant')->findOneBy(['code' => 'PUCK_CAP_V']);
             $variant->setTracked(false);
             $this->entityManager()->flush();
         }

@@ -4,16 +4,20 @@ declare(strict_types=1);
 
 use GoldenMarket\SyliusPuckEditorPlugin\Catalog\Catalog;
 use GoldenMarket\SyliusPuckEditorPlugin\Content\ContentPublisher;
+use GoldenMarket\SyliusPuckEditorPlugin\Controller\BlockEditorController;
 use GoldenMarket\SyliusPuckEditorPlugin\Controller\MediaController;
 use GoldenMarket\SyliusPuckEditorPlugin\Controller\PageEditorController;
 use GoldenMarket\SyliusPuckEditorPlugin\Controller\PageTreeController;
 use GoldenMarket\SyliusPuckEditorPlugin\Controller\ShopPageController;
+use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\BlockType;
 use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageTranslationType;
 use GoldenMarket\SyliusPuckEditorPlugin\Form\Type\PageType;
 use GoldenMarket\SyliusPuckEditorPlugin\Media\AltTexts;
 use GoldenMarket\SyliusPuckEditorPlugin\Media\MediaLibrary;
 use GoldenMarket\SyliusPuckEditorPlugin\Media\Thumbnailer;
 use GoldenMarket\SyliusPuckEditorPlugin\Menu\AdminMenuListener;
+use GoldenMarket\SyliusPuckEditorPlugin\Twig\BlockAdminExtension;
+use GoldenMarket\SyliusPuckEditorPlugin\Twig\BlockExtension;
 use GoldenMarket\SyliusPuckEditorPlugin\Twig\CatalogExtension;
 use GoldenMarket\SyliusPuckEditorPlugin\Twig\ContentExtension;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -74,8 +78,44 @@ return static function (ContainerConfigurator $container): void {
             service('security.token_storage'),
             service('translator'),
             [],
+            service('golden_market_puck_editor.repository.puck_block'),
         ])
         ->tag('controller.service_arguments');
+
+    // The last argument, the colours of the theme, is set by the extension.
+    $services->set(BlockEditorController::class)
+        ->args([
+            service('golden_market_puck_editor.repository.puck_block'),
+            service('sylius.repository.locale'),
+            service('doctrine.orm.entity_manager'),
+            service('golden_market_puck_editor.content.publisher'),
+            service('router'),
+            service('twig'),
+            service('security.csrf.token_manager'),
+            service('golden_market_puck_editor.twig.content'),
+            service('golden_market_puck_editor.catalog'),
+            service('translator'),
+            [],
+        ])
+        ->tag('controller.service_arguments');
+
+    $services->set('golden_market_puck_editor.form.type.puck_block', BlockType::class)
+        ->args(['%golden_market_puck_editor.model.puck_block.class%', ['Default']])
+        ->tag('form.type');
+
+    $services->set('golden_market_puck_editor.twig.block', BlockExtension::class)
+        ->args([
+            service('golden_market_puck_editor.repository.puck_block'),
+            service('sylius.context.channel'),
+            service('sylius.context.locale'),
+            service('golden_market_puck_editor.twig.content'),
+        ])
+        ->tag('twig.extension');
+
+    // The last argument, the places of the shop, is set by the extension.
+    $services->set('golden_market_puck_editor.twig.block_admin', BlockAdminExtension::class)
+        ->args([service('sylius.repository.locale'), []])
+        ->tag('twig.extension');
 
     // Its directories and limit are set by the extension, from the configuration.
     $services->set('golden_market_puck_editor.media.library', MediaLibrary::class)

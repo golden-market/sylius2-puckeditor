@@ -47,7 +47,7 @@ export const Editor = ({ options, initialData, extraBlocks }) => {
   const [canvas, setCanvas] = useState({ key: 0, data: initialData });
   const [status, setStatus] = useState('');
   const [unpublished, setUnpublished] = useState(fingerprint(initialData) !== published.current);
-  const [dialog, setDialog] = useState(initialData.content.length === 0 && !options.published ? { type: 'templates' } : null);
+  const [dialog, setDialog] = useState(options.templates !== false && initialData.content.length === 0 && !options.published ? { type: 'templates' } : null);
   const previewForm = useRef(null);
   const previewField = useRef(null);
 
@@ -179,8 +179,8 @@ export const Editor = ({ options, initialData, extraBlocks }) => {
                 </select>
               ) : <span>{options.locale}</span>}
               <a className="puck-action" href={options.backUrl}>{t('Back')}</a>
-              <button type="button" className="puck-action" onClick={() => setDialog({ type: 'templates' })}>{t('Templates')}</button>
-              <button type="button" className="puck-action" onClick={history}>{t('History')}</button>
+              {options.templates === false ? null : <button type="button" className="puck-action" onClick={() => setDialog({ type: 'templates' })}>{t('Templates')}</button>}
+              {options.revisionsUrl ? <button type="button" className="puck-action" onClick={history}>{t('History')}</button> : null}
               {options.viewUrl ? <a className="puck-action" href={options.viewUrl} target="_blank" rel="noreferrer">{t('View in shop')}</a> : null}
               <button type="button" className="puck-action" onClick={preview}>{t('Preview')}</button>
               <button type="button" className="puck-action" onClick={save}>{t('Save draft')}</button>

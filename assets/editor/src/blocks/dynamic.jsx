@@ -65,6 +65,14 @@ const numbers = (...values) => values.map((value) => ({ label: String(value), va
 const options = (t, pairs) => pairs.map(([label, value]) => ({ label: t(label), value }));
 
 export const dynamicBlocks = (t, env) => ({
+  // A block of the admin, written once and shown wherever it is inserted.
+  SharedBlock: dynamic(t, env, 'SharedBlock', 'Shared block', {
+    block: {
+      type: 'select',
+      label: t('Block'),
+      options: [{ label: '—', value: '' }, ...Object.entries(env?.options.sharedBlocks || {}).map(([value, label]) => ({ label, value }))],
+    },
+  }, { block: '' }),
   ProductGrid: {
     ...dynamic(t, env, 'ProductGrid', 'Products', {
       title: { type: 'text', label: t('Title') },

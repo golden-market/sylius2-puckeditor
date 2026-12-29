@@ -1,0 +1,61 @@
+golden_market_puck_editor_admin_puck_block:
+    resource: |
+        alias: golden_market_puck_editor.puck_block
+        section: admin
+        path: puck-blocks
+        permission: true
+        templates: "@SyliusAdmin\\shared\\crud"
+        except: ['show']
+        redirect: update
+        grid: golden_market_puck_editor_admin_puck_block
+        form:
+            type: GoldenMarket\SyliusPuckEditorPlugin\Form\Type\BlockType
+    type: sylius.resource
+
+golden_market_puck_editor_admin_puck_block_content_edit:
+    path: /puck-blocks/{id}/content/{localeCode}
+    methods: [GET]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\BlockEditorController::edit
+
+golden_market_puck_editor_admin_puck_block_content_save:
+    path: /puck-blocks/{id}/content/{localeCode}
+    methods: [POST]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\BlockEditorController::save
+
+golden_market_puck_editor_admin_puck_block_content_preview:
+    path: /puck-blocks/{id}/content/{localeCode}/preview
+    methods: [POST]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\BlockEditorController::preview
+
+golden_market_puck_editor_admin_puck_block_content_publish:
+    path: /puck-blocks/{id}/content/{localeCode}/publish
+    methods: [POST]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\BlockEditorController::publish
+
+golden_market_puck_editor_admin_puck_block_content_block:
+    path: /puck-blocks/{id}/content/{localeCode}/block
+    methods: [POST]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\BlockEditorController::block
+
+golden_market_puck_editor_admin_puck_block_content_search:
+    path: /puck-blocks/{id}/content/{localeCode}/search
+    methods: [GET]
+    requirements:
+        id: '\d+'
+    defaults:
+        _controller: GoldenMarket\SyliusPuckEditorPlugin\Controller\BlockEditorController::search

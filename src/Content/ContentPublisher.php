@@ -6,6 +6,7 @@ namespace GoldenMarket\SyliusPuckEditorPlugin\Content;
 
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
+use GoldenMarket\SyliusPuckEditorPlugin\Entity\EditableContent;
 use GoldenMarket\SyliusPuckEditorPlugin\Entity\PageRevision;
 use GoldenMarket\SyliusPuckEditorPlugin\Entity\PageTranslationInterface;
 
@@ -26,7 +27,7 @@ final class ContentPublisher
      *
      * @return int the new version
      */
-    public function saveDraft(PageTranslationInterface $translation, array $content, int $version): int
+    public function saveDraft(EditableContent $translation, array $content, int $version): int
     {
         return $this->change($translation, $version, static function () use ($translation, $content): void {
             $translation->setDraftContent($content);
@@ -38,14 +39,18 @@ final class ContentPublisher
      *
      * @return int the new version
      */
-    public function publish(PageTranslationInterface $translation, array $content, int $version, ?string $author): int
+    public function publish(EditableContent $translation, array $content, int $version, ?string $author): int
     {
         $version = $this->change($translation, $version, function () use ($translation, $content, $author): void {
             $translation->setContent($content);
             $translation->setDraftContent(null);
-            $this->entityManager->persist(new PageRevision($translation, $content, $author));
+            if ($translation instanceof PageTranslationInterface) {
+                $this->entityManager->persist(new PageRevision($translation, $content, $author));
+            }
         });
-        $this->forgetOldRevisions($translation);
+        if ($translation instanceof PageTranslationInterface) {
+            $this->forgetOldRevisions($translation);
+        }
 
         return $version;
     }
@@ -65,7 +70,7 @@ final class ContentPublisher
     }
 
     /** @param \Closure(): void $change */
-    private function change(PageTranslationInterface $translation, int $version, \Closure $change): int
+    private function change(EditableContent $translation, int $version, \Closure $change): int
     {
         return $this->entityManager->wrapInTransaction(function () use ($translation, $version, $change): int {
             // Locks the row and reads it again: the version cannot move until the commit.
